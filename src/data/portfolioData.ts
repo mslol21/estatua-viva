@@ -117,9 +117,9 @@ export const CHARACTERS: Character[] = [
     description: 'A reverenciada tradição mexicana ganha vida através de figurinos bordados, rendas finas e maquiagem facial artística de nível cinematográfico premiado.',
     idealFor: 'Festas temáticas, eventos de Halloween/Día de los Muertos, festivais culturais e lançamentos.',
     details: ['Maquiagem artística 3D em degradê', 'Acessórios barrocos e flores hiper-realistas', 'Performance magnética com elegância e mistério'],
-    imageUrl: '/images/personagens/caveira-mexicana-katrina-e-miguelito-4-768x1024.webp',
+    imageUrl: '/images/acervo-2026/dupla-catrinas-tematicas.webp',
     gallery: [
-      '/images/personagens/caveira-mexicana-katrina-e-miguelito-4-768x1024.webp',
+      '/images/acervo-2026/dupla-catrinas-tematicas.webp',
       '/images/personagens/caveira-mexicana-katrina-e-miguelito-6-768x512.webp',
     ],
     highlightText: 'Maquiagem artística cinematográfica',
