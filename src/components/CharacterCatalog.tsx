@@ -231,7 +231,15 @@ export default function CharacterCatalog() {
                         className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     </div>
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-[url('/brand/ev-moldura.webp')] bg-[length:100%_100%] bg-center bg-no-repeat" />
+                    <Image
+                      src="/brand/ev-moldura.webp"
+                      alt=""
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 25vw"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-10 object-fill"
+                    />
 
                     {/* Category or Case Badge with Color Accent */}
                     <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-20">
