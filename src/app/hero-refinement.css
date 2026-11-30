@@ -88,3 +88,21 @@
 @media (min-width: 640px) and (max-width: 1023px) {
   .hero-split .hero-immersive-image { object-position: 72% center; }
 }
+
+
+/* Video hero: keep the subject visible while protecting text legibility. */
+.hero-video-shade {
+  background: linear-gradient(90deg,
+    rgba(3, 14, 19, .88) 0%,
+    rgba(3, 14, 19, .70) 30%,
+    rgba(3, 14, 19, .28) 65%,
+    rgba(3, 14, 19, .12) 100%);
+}
+@media (max-width: 1023px) {
+  .hero-video-shade {
+    background: linear-gradient(180deg,
+      rgba(3, 14, 19, .72) 0%,
+      rgba(3, 14, 19, .48) 45%,
+      rgba(3, 14, 19, .80) 100%);
+  }
+}
