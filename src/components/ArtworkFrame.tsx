@@ -31,20 +31,20 @@ export default function ArtworkFrame({
         className="relative mx-auto aspect-[4/5] w-full max-w-full overflow-hidden rounded-[2rem] shadow-[0_12px_36px_rgba(0,0,0,.45)]"
         style={maxHeight ? { maxWidth: maxHeight * 0.8 } : undefined}
       >
-        {/* Safe photo aperture: inset from ornate corner flourishes, preserving faces and costumes without clipping or overlapping the golden details. */}
-        <div className="absolute inset-x-[23.5%] top-[23%] bottom-[27.5%] z-[1] overflow-hidden bg-[#071318]">
+        {/* The photograph sits in the background (z-0), tucked behind the golden frame opening */}
+        <div className="absolute inset-x-[18%] top-[16%] bottom-[21.5%] overflow-hidden">
           <Image
             src={src}
             alt={alt}
             fill
             priority={priority}
             sizes={sizes}
-            className="object-contain object-center"
+            className="object-cover"
             style={objectPosition ? { objectPosition } : undefined}
           />
         </div>
 
-        {/* The complete official museum frame overlay: dark marble, 3D gold filigree, EV monogram, ivory mat and outer bevel */}
+        {/* The complete official museum frame overlay (z-10): dark marble, 3D gold filigree, EV monogram, ivory mat and outer bevel sit ON TOP of the photograph */}
         <Image
           src="/brand/ev-moldura-completa.webp"
           alt=""
