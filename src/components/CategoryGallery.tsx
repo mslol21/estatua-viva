@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import { ArrowUpRight, Orbit, LayoutGrid, Sparkles, ChevronDown } from 'lucide-react';
 import ThreeDCarousel, { CarouselItem } from './ThreeDCarousel';
 import { ARTISTIC_LINES } from '@/data/portfolioData';
@@ -102,16 +102,9 @@ export default function CategoryGallery() {
               className="motion-collectible neon-gold-card group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[#091a20]/80 border border-[#dfbd7c]/25 p-5 sm:p-6 transition-all hover:border-[#ffe6a3]/60"
             >
               <div>
-                <div className="cinematic-card-image relative aspect-[16/10] overflow-hidden rounded-xl mb-4 bg-black/40">
-                  <Image
-                    src={line.image}
-                    alt={`${line.name} — ${line.badge}`}
-                    fill
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#031014]/90 via-transparent to-transparent" />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[9px] font-mono tracking-widest uppercase bg-[#071318]/90 text-[#ffe6a3] border border-[#dfbd7c]/50 backdrop-blur-md">
+                <div className="mb-4 relative">
+                  <ArtworkFrame src={line.image} alt={`${line.name} — ${line.badge}`} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 48vw, 31vw" />
+                  <span className="absolute top-5 left-5 z-20 rounded-full border border-[#dfbd7c]/50 bg-[#071318]/90 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-widest text-[#ffe6a3]">
                     {line.badge}
                   </span>
                 </div>
