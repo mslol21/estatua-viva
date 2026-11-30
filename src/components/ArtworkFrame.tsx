@@ -42,7 +42,6 @@ export default function ArtworkFrame({
             src="/brand/ev-moldura.webp"
             alt=""
             fill
-            unoptimized
             sizes={sizes}
             className="object-fill"
             style={{ transform: "translateY(1.75%) scale(1.136, 1.286)" }}
