@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 
 type ArtworkFrameProps = {
@@ -11,18 +14,24 @@ type ArtworkFrameProps = {
 };
 
 /**
- * Displays the unmodified original photo behind the authentic EV ornate frame.
- * Both images have separate layers so the transparent PNG/WebP overlay is always
- * rendered by Next Image instead of relying on a CSS background utility.
+ * Fit the ornate EV moulding to the source photo's actual aspect ratio.
+ * The portrait is fully visible; frame and photograph always share the
+ * same responsive geometry, with no overhanging horizontal bars.
  */
 export default function ArtworkFrame({
   src, alt, sizes = '(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw',
-  priority = false, className = '', label,
+  priority = false, className = '', label, aspect = 'portrait',
 }: ArtworkFrameProps) {
+  const [measured, setMeasured] = useState<{ src: string; ratio: number } | null>(null);
+  const ratio = measured?.src === src ? measured.ratio : aspect === 'square' ? 1 : 3 / 4;
+
   return (
     <figure className={`min-w-0 ${className}`}>
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#071318]">
-        <div className="absolute inset-[10%] z-0 overflow-hidden bg-[#0b1a20]">
+      <div
+        className="relative mx-auto w-full overflow-hidden bg-[#071318]"
+        style={{ aspectRatio: String(ratio) }}
+      >
+        <div className="absolute inset-[7.5%] overflow-hidden bg-[#0b1a20]">
           <Image
             src={src}
             alt={alt}
@@ -30,6 +39,17 @@ export default function ArtworkFrame({
             priority={priority}
             sizes={sizes}
             className="object-contain object-center"
+            onLoad={(event) => {
+              const img = event.currentTarget;
+              if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                const nextRatio = img.naturalWidth / img.naturalHeight;
+                setMeasured(current =>
+                  current?.src === src && Math.abs(current.ratio - nextRatio) < 0.001
+                    ? current
+                    : { src, ratio: nextRatio }
+                );
+              }
+            }}
           />
         </div>
         <Image
