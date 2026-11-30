@@ -21,10 +21,14 @@ type ArtworkFrameProps = {
  * without spilling out, cropping faces, or covering the ornamental borders.
  */
 export default function ArtworkFrame({
-  src, alt, sizes = '(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw',
+  src, alt, sizes = '(max-width: 639px) 52vw, (max-width: 1023px) 28vw, 238px',
   priority = false, className = '', label, aspect = 'portrait', maxHeight,
   objectPosition = 'center',
 }: ArtworkFrameProps) {
+  // O vão interno da fotografia ocupa 64% da largura da moldura (~238px no mobile e grids).
+  const innerPhotoSizes = '(max-width: 640px) 52vw, (max-width: 1024px) 28vw, 238px';
+  const frameOverlaySizes = '(max-width: 640px) 53vw, (max-width: 1024px) 36vw, 372px';
+
   return (
     <figure className={`w-full min-w-0 ${className}`}>
       <div
@@ -38,7 +42,7 @@ export default function ArtworkFrame({
             alt={alt}
             fill
             priority={priority}
-            sizes={sizes}
+            sizes={innerPhotoSizes || sizes}
             className="object-cover"
             style={objectPosition ? { objectPosition } : undefined}
           />
@@ -50,7 +54,7 @@ export default function ArtworkFrame({
           alt=""
           aria-hidden="true"
           fill
-          sizes={sizes}
+          sizes={frameOverlaySizes}
           className="pointer-events-none absolute inset-0 z-10 object-fill select-none"
         />
       </div>

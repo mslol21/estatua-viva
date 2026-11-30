@@ -29,6 +29,10 @@ export default function Hero() {
 
     const start = () => {
       if (document.hidden || motion.matches || userPausedRef.current || videoError) return;
+      if (video.preload === 'none') {
+        video.preload = 'metadata';
+        video.load();
+      }
       if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
       video.play().catch(() => setPausedByUser(true));
     };
@@ -49,9 +53,10 @@ export default function Hero() {
     window.addEventListener('pageshow', start);
     window.addEventListener('focus', start);
     motion.addEventListener('change', motionChange);
-    start();
+    const startTimer = window.setTimeout(start, 180);
 
     return () => {
+      window.clearTimeout(startTimer);
       video.removeEventListener('canplay', start);
       video.removeEventListener('playing', playing);
       video.removeEventListener('error', failed);
@@ -109,11 +114,10 @@ export default function Hero() {
       >
         <video
           ref={videoRef}
-          autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           disablePictureInPicture
           aria-hidden="true"
           className="hero-background-video absolute inset-0 h-full w-full object-cover object-center"

@@ -26,20 +26,20 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-9 h-9 border border-alabaster/10 flex items-center justify-center text-stone-warm hover:text-champagne-gold hover:border-champagne-gold/40 transition-colors"
+                className="w-11 h-11 border border-alabaster/10 flex items-center justify-center text-stone-warm hover:text-champagne-gold hover:border-champagne-gold/40 transition-colors"
               >
                 <Instagram strokeWidth={1.5} className="w-4 h-4" />
               </a>
               <a
                 href="mailto:contato@estatuavivaproducoes.com.br"
                 aria-label="E-mail de contato"
-                className="w-9 h-9 border border-alabaster/10 flex items-center justify-center text-stone-warm hover:text-champagne-gold hover:border-champagne-gold/40 transition-colors"
+                className="w-11 h-11 border border-alabaster/10 flex items-center justify-center text-stone-warm hover:text-champagne-gold hover:border-champagne-gold/40 transition-colors"
               >
                 <Mail strokeWidth={1.5} className="w-4 h-4" />
               </a>
               <Link
                 href="/bio"
-                className="px-3 py-1.5 border border-alabaster/10 text-[11px] font-mono uppercase tracking-widest text-stone-warm hover:text-champagne-gold hover:border-champagne-gold/40 transition-colors flex items-center gap-1.5"
+                className="min-h-11 px-3.5 py-2 border border-alabaster/10 text-[11px] font-mono uppercase tracking-widest text-stone-warm hover:text-champagne-gold hover:border-champagne-gold/40 transition-colors flex items-center gap-1.5"
               >
                 <span>Hub da Bio</span>
                 <ArrowUpRight strokeWidth={1.5} className="w-3 h-3" />

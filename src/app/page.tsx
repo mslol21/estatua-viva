@@ -1,22 +1,23 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/site-config';
-import { FAQS, ARTISTIC_LINES } from '@/data/portfolioData';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import ClientMarquee from '@/components/ClientMarquee';
 import ComoTrabalhamos from '@/components/ComoTrabalhamos';
 import EventCuratorship from '@/components/EventCuratorship';
-import CharacterCatalog from '@/components/CharacterCatalog';
-import CategoryGallery from '@/components/CategoryGallery';
 import GaleriaObrasVivas from '@/components/GaleriaObrasVivas';
 import AcervoArtisticoGallery from '@/components/AcervoArtisticoGallery';
 import ArtworkFrame from '@/components/ArtworkFrame';
-import BriefingBuilder from '@/components/BriefingBuilder';
-import ReviewsAndFaq from '@/components/ReviewsAndFaq';
 import Footer from '@/components/Footer';
-import SiteMotion from '@/components/motion/SiteMotion';
+
+const CategoryGallery = dynamic(() => import('@/components/CategoryGallery'));
+const CharacterCatalog = dynamic(() => import('@/components/CharacterCatalog'));
+const BriefingBuilder = dynamic(() => import('@/components/BriefingBuilder'));
+const ReviewsAndFaq = dynamic(() => import('@/components/ReviewsAndFaq'));
+const SiteMotion = dynamic(() => import('@/components/motion/SiteMotion'), { ssr: false });
 
 export const metadata: Metadata = {
   title: 'Estátua Viva e Personagens Vivos para Eventos | SP e Brasil',

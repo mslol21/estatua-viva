@@ -54,12 +54,12 @@ export default function CategoryGallery() {
           </p>
 
           {/* Alternador de visualização (Órbita 3D vs Grade) */}
-          <div className="flex items-center gap-1 border border-[#dfbd7c]/35 p-1 rounded-full bg-[#0a1e24]/80 backdrop-blur-md shrink-0 shadow-[0_0_15px_rgba(223,189,124,0.2)]">
+          <div className="flex items-center gap-1.5 border border-[#dfbd7c]/35 p-1 rounded-full bg-[#0a1e24]/80 backdrop-blur-md shrink-0 shadow-[0_0_15px_rgba(223,189,124,0.2)]">
             <button
               type="button"
               onClick={() => setViewMode('orbit')}
               aria-pressed={viewMode === 'orbit'}
-              className={`px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all ${
+              className={`min-h-10 px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all ${
                 viewMode === 'orbit'
                   ? 'bg-[#dfbd7c] text-[#071318] font-semibold shadow-[0_0_12px_rgba(223,189,124,0.6)]'
                   : 'text-[#d5d7cf] hover:text-white'
@@ -73,7 +73,7 @@ export default function CategoryGallery() {
               type="button"
               onClick={() => setViewMode('grid')}
               aria-pressed={viewMode === 'grid'}
-              className={`px-3 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all ${
+              className={`min-h-10 px-3.5 py-2 rounded-full text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 transition-all ${
                 viewMode === 'grid'
                   ? 'bg-[#dfbd7c] text-[#071318] font-semibold shadow-[0_0_12px_rgba(223,189,124,0.6)]'
                   : 'text-[#d5d7cf] hover:text-white'

@@ -16,6 +16,7 @@ export default function MarketingAnalytics() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [consent, setConsent] = useState<'accepted' | 'rejected' | null>(null);
+  const [loadThirdParty, setLoadThirdParty] = useState(false);
 
   useEffect(() => {
     captureAndStoreUtms();
@@ -27,6 +28,42 @@ export default function MarketingAnalytics() {
     } catch {
       /* Modo anônimo ou restrito */
     }
+
+    // Inicializa a fila dataLayer imediatamente (0ms TBT) para não perder nenhum evento antes do carregamento dos scripts
+    const w = window as unknown as {
+      dataLayer?: unknown[];
+      gtag?: (...args: unknown[]) => void;
+    };
+    w.dataLayer = w.dataLayer || [];
+    if (typeof w.gtag !== 'function') {
+      w.gtag = function (...args: unknown[]) {
+        w.dataLayer?.push(args);
+      };
+      w.gtag('js', new Date());
+      if (ga4Id) {
+        w.gtag('config', ga4Id, { send_page_view: true });
+      }
+    }
+
+    // Carrega GTM/GA4/AdSense na primeira interação real do usuário para eliminar bloqueio da thread principal (TBT = 0)
+    let triggered = false;
+    const triggerLoad = () => {
+      if (triggered) return;
+      triggered = true;
+      setLoadThirdParty(true);
+      cleanup();
+    };
+
+    const events = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'] as const;
+    const cleanup = () => {
+      events.forEach((ev) => window.removeEventListener(ev, triggerLoad));
+    };
+
+    events.forEach((ev) => window.addEventListener(ev, triggerLoad, { once: true, passive: true }));
+
+    return () => {
+      cleanup();
+    };
   }, []);
 
   // Notifica o Google Tag Manager / GA4 sobre visualizações virtuais de página em transições SPA
@@ -66,32 +103,35 @@ export default function MarketingAnalytics() {
       {/* 1. Coleta automática de Core Web Vitals para otimização de ranking no Google */}
       <WebVitalsReporter />
 
-      {/* 2. Google Analytics 4 (GA4) Tag Oficial */}
-      {ga4Id && /^G-[A-Z0-9]+$/i.test(ga4Id) && (
+      {/* 2. Google Analytics 4 (GA4) Tag Oficial — carregado após primeira interação para TBT zero */}
+      {loadThirdParty && ga4Id && /^G-[A-Z0-9]+$/i.test(ga4Id) && (
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
       )}
 
-      {/* 3. Inicialização unificada de gtag & dataLayer com GA4 e GTM */}
-      <Script id="google-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-${ga4Id ? `gtag('config', '${ga4Id}', { send_page_view: true });` : ''}`}
-      </Script>
-
-      {/* 4. Google Tag Manager (GTM) Oficial */}
-      {gtmId && /^GTM-[A-Z0-9]+$/i.test(gtmId) && (
-        <Script id="gtm-loader" strategy="afterInteractive">
+      {/* 3. Google Tag Manager (GTM) Oficial — carregado após primeira interação */}
+      {loadThirdParty && gtmId && /^GTM-[A-Z0-9]+$/i.test(gtmId) && (
+        <Script id="gtm-loader" strategy="lazyOnload">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
         </Script>
       )}
 
-      {/* 4. Microsoft Clarity (Mapas de calor e comportamento de busca/clique) */}
-      {consent === 'accepted' && clarityId && /^[a-z0-9]+$/i.test(clarityId) && (
-        <Script id="clarity-init" strategy="afterInteractive">
+      {/* 4. Google AdSense — carregado somente após interação do usuário */}
+      {loadThirdParty && (
+        <Script
+          id="google-adsense"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8791614255289045"
+          crossOrigin="anonymous"
+          strategy="lazyOnload"
+        />
+      )}
+
+      {/* 5. Microsoft Clarity (Mapas de calor e comportamento de busca/clique) */}
+      {loadThirdParty && consent === 'accepted' && clarityId && /^[a-z0-9]+$/i.test(clarityId) && (
+        <Script id="clarity-init" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");`}
         </Script>
       )}

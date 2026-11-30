@@ -287,31 +287,36 @@ export default function ThreeDCarousel({
       </div>
 
       {/* Controles Inferiores Centralizados */}
-      <div className="mt-4 flex items-center justify-center gap-4 z-40 relative">
+      <div className="mt-4 flex items-center justify-center gap-3 z-40 relative">
         <button
           type="button"
           onClick={goPrev}
           disabled={total < 2}
           aria-label="Item anterior"
-          className="w-10 h-10 rounded-full border border-[#dfbd7c]/50 flex items-center justify-center text-[#dfbd7c] hover:bg-[#dfbd7c]/20 hover:shadow-[0_0_15px_rgba(223,189,124,0.5)] transition-all cursor-pointer"
+          className="w-11 h-11 rounded-full border border-[#dfbd7c]/50 flex items-center justify-center text-[#dfbd7c] hover:bg-[#dfbd7c]/20 hover:shadow-[0_0_15px_rgba(223,189,124,0.5)] transition-all cursor-pointer"
         >
           <ChevronLeft size={20} />
         </button>
 
-        {/* Indicadores Visuais de Dots */}
-        <div className="flex items-center gap-2">
+        {/* Indicadores Visuais de Dots com área de toque acessível (>= 32x32px) */}
+        <div className="flex items-center gap-1">
           {items.map((it, idx) => (
             <button
               key={it.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-label={`Ir para ${it.title}`}
-              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === activeIndex
-                  ? 'w-7 bg-[#dfbd7c] shadow-[0_0_10px_rgba(223,189,124,0.8)]'
-                  : 'w-2 bg-alabaster/25 hover:bg-alabaster/50'
-              }`}
-            />
+              className="min-w-8 min-h-8 p-1.5 flex items-center justify-center cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2 rounded-full transition-all duration-300 ${
+                  idx === activeIndex
+                    ? 'w-7 bg-[#dfbd7c] shadow-[0_0_10px_rgba(223,189,124,0.8)]'
+                    : 'w-2 bg-alabaster/25 hover:bg-alabaster/50'
+                }`}
+              />
+            </button>
           ))}
         </div>
 
@@ -320,7 +325,7 @@ export default function ThreeDCarousel({
           onClick={goNext}
           disabled={total < 2}
           aria-label="Próximo item"
-          className="w-10 h-10 rounded-full border border-[#dfbd7c]/50 flex items-center justify-center text-[#dfbd7c] hover:bg-[#dfbd7c]/20 hover:shadow-[0_0_15px_rgba(223,189,124,0.5)] transition-all cursor-pointer"
+          className="w-11 h-11 rounded-full border border-[#dfbd7c]/50 flex items-center justify-center text-[#dfbd7c] hover:bg-[#dfbd7c]/20 hover:shadow-[0_0_15px_rgba(223,189,124,0.5)] transition-all cursor-pointer"
         >
           <ChevronRight size={20} />
         </button>
@@ -331,9 +336,9 @@ export default function ThreeDCarousel({
             onClick={() => setPaused(v => !v)}
             aria-label={paused ? 'Retomar rotação automática' : 'Pausar rotação automática'}
             aria-pressed={paused}
-            className="w-9 h-9 rounded-full border border-alabaster/20 flex items-center justify-center text-stone-warm hover:text-[#ffe6a3] transition-colors ml-1 cursor-pointer"
+            className="w-11 h-11 rounded-full border border-alabaster/20 flex items-center justify-center text-stone-warm hover:text-[#ffe6a3] transition-colors ml-1 cursor-pointer"
           >
-            {paused ? <Play size={14} /> : <Pause size={14} />}
+            {paused ? <Play size={15} /> : <Pause size={15} />}
           </button>
         )}
       </div>
