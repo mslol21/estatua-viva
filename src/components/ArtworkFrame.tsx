@@ -37,7 +37,7 @@ export default function ArtworkFrame({
             className="object-contain object-center"
           />
         </div>
-        <div className="pointer-events-none absolute -inset-[9%] z-10" aria-hidden="true">
+        <div className="pointer-events-none absolute -inset-[7%] z-10" aria-hidden="true">
           <Image
             src="/brand/ev-moldura.webp"
             alt=""
