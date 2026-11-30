@@ -216,8 +216,17 @@ export default function CharacterCatalog() {
                   exit={{ opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.45, delay: idx * 0.04 }}
                   onMouseMove={handleMouseMove}
-                  className="neon-gold-card spotlight-card group w-[min(82vw,320px)] shrink-0 snap-start sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] bg-obsidian flex flex-col justify-between transition-all duration-500 overflow-hidden"
+                  className="neon-gold-card spotlight-card group relative isolate w-[min(82vw,320px)] shrink-0 snap-start sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-72px)/4)] bg-obsidian flex flex-col justify-between transition-all duration-500 overflow-hidden"
                 >
+                  <Image
+                    src="/brand/ev-moldura.webp"
+                    alt=""
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 82vw, 320px"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-30 object-fill"
+                  />
                   {/* Image Container with Rest vs Hover Contrast */}
                   <div
                     onClick={() => openCharacterModal(character)}
