@@ -14,10 +14,10 @@ const item = (slug: string, title: string, category: ArchiveCategory, caption: s
   ({ src: fromArchive(slug), title, category, alt: title + ' — foto real do acervo da Estátua Viva Produções', caption, kind });
 
 export const newArchivePhotos: ArchivePhoto[] = [
-  item('esculturas-classicas-dupla-evento','Dupla Escultural — Recepção','classicas-evento','Composição com personagem clássico e escultura com lira em evento'),
-  item('esculturas-classicas-personagem-uvas','Personagem Clássico — Uvas','classicas-evento','Estátua viva em recepção com figurino e elementos de uvas'),
-  item('esculturas-classicas-musa-lira','Escultura Viva com Lira','classicas-evento','Personagem escultural com lira dourada e cenário artístico'),
-  item('esculturas-classicas-personagem-recepcao','Arte Viva em Celebração','classicas-evento','Personagem clássico em apresentação durante uma celebração'),
+  item('esculturas-classicas-dupla-evento','Dionísio e Hera — Dupla Escultural','classicas-evento','Dionísio, associado ao vinho, e Hera, esposa de Zeus, em composição de estátuas vivas'),
+  item('esculturas-classicas-personagem-uvas','Dionísio — Deus do Vinho','classicas-evento','Personagem mitológico com uvas em recepção de evento'),
+  item('esculturas-classicas-musa-lira','Hera — Escultura Viva com Lira','classicas-evento','Hera, esposa de Zeus, representada em composição escultural com lira dourada'),
+  item('esculturas-classicas-personagem-recepcao','Dionísio — Recepção e Celebração','classicas-evento','Estátua viva de Dionísio em apresentação durante uma celebração'),
   item('sete-pecados-dupla-palco','Personagens Alegóricos em Cena','sete-pecados','Dupla de personagens de inspiração greco-romana em apresentação sob luz cênica','editorial'),
   item('sete-pecados-elenco-palco','Elenco dos Sete Pecados','sete-pecados','Composição coletiva de estátuas vivas na performance temática','editorial'),
   item('sete-pecados-personagem-oferenda','Personagem Alegórico — Oferenda','sete-pecados','Personagem escultural em figurino clássico e iluminação violeta','editorial'),
@@ -68,7 +68,7 @@ const existingFallback: ArchivePhoto[] = [
 
 export const galleryCategories: { key:ArchiveCategory; title:string; description:string }[] = [
   {key:'bailarina',title:'Bailarina Prateada',description:'Diferentes poses e composições da mesma personagem'},
-  {key:'classicas-evento',title:'Esculturas Clássicas em Eventos',description:'Quatro fotografias reais da apresentação com personagens clássicos e escultura com lira'},
+  {key:'classicas-evento',title:'Dionísio e Hera — Esculturas Vivas',description:'Quatro fotografias reais dos personagens da mitologia grega: Dionísio e Hera, esposa de Zeus'},
   {key:'sete-pecados',title:'Os Sete Pecados Capitais — Performance Alegórica',description:'Personagens de inspiração greco-romana em uma experiência artística temática'},
   {key:'esculturas',title:'Esculturas Vivas',description:'Personagens esculturais, pedra, ouro e composições clássicas'},
   {key:'quadros-vivos',title:'Quadros Vivos',description:'Composições cênicas e referências às artes visuais'},
