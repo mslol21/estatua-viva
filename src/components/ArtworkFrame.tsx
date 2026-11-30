@@ -18,7 +18,7 @@ type ArtworkFrameProps = {
  * Official EV museum frame template with deep-green outer card,
  * ivory gallery mat, dark marble background, and 3D embossed gold filigree with EV monogram.
  * The photograph is placed precisely inside the inner golden frame opening,
- * without spilling out or covering the ornamental borders.
+ * without spilling out, cropping faces, or covering the ornamental borders.
  */
 export default function ArtworkFrame({
   src, alt, sizes = '(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw',
@@ -31,7 +31,7 @@ export default function ArtworkFrame({
         className="relative mx-auto aspect-[4/5] w-full max-w-full overflow-hidden rounded-[2rem] shadow-[0_12px_36px_rgba(0,0,0,.45)]"
         style={maxHeight ? { maxWidth: maxHeight * 0.8 } : undefined}
       >
-        {/* The photograph tucked precisely inside the inner golden frame */}
+        {/* The entire photograph fits inside the inner golden frame; portrait and landscape originals are not cropped */}
         <div className="absolute inset-x-[19.3%] bottom-[22.4%] top-[16.9%] overflow-hidden bg-[#071318]">
           <Image
             src={src}
@@ -39,7 +39,7 @@ export default function ArtworkFrame({
             fill
             priority={priority}
             sizes={sizes}
-            className="object-cover"
+            className="object-contain"
             style={objectPosition ? { objectPosition } : undefined}
           />
         </div>
