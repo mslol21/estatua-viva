@@ -176,6 +176,7 @@
   .hero-split .hero-content-grid { padding-top: 145px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-split .hero-background-video { display: none; }
-  .hero-split .hero-video-toggle { display: none; }
+  /* Keep video visible and the playback control accessible; JS disables autoplay. */
+  .hero-split .hero-background-video { display: block; }
+  .hero-split .hero-video-toggle { display: inline-flex; }
 }
