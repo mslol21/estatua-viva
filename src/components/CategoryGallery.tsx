@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import ArtworkFrame from '@/components/ArtworkFrame';
+import OrnateCard from '@/components/OrnateCard';
 import { ArrowUpRight, Orbit, LayoutGrid, Sparkles, ChevronDown } from 'lucide-react';
 import ThreeDCarousel, { CarouselItem } from './ThreeDCarousel';
 import { ARTISTIC_LINES } from '@/data/portfolioData';
@@ -97,10 +98,7 @@ export default function CategoryGallery() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
           {ARTISTIC_LINES.map((line) => (
-            <article
-              key={line.id}
-              className="motion-collectible neon-gold-card group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[#091a20]/80 border border-[#dfbd7c]/25 p-5 sm:p-6 transition-all hover:border-[#ffe6a3]/60"
-            >
+            <OrnateCard key={line.id} className="motion-collectible group">
               <div>
                 <div className="mb-4 relative">
                   <ArtworkFrame src={line.image} alt={`${line.name} — ${line.badge}`} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 48vw, 31vw" />
@@ -139,7 +137,7 @@ export default function CategoryGallery() {
                   ))}
                 </div>
               </div>
-            </article>
+            </OrnateCard>
           ))}
         </div>
       )}
