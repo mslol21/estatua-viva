@@ -12,51 +12,66 @@ export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [pausedByUser, setPausedByUser] = useState(false);
 
+
+  const [videoError, setVideoError] = useState(false);
+  const userPausedRef = useRef(false);
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     video.muted = true;
     video.defaultMuted = true;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const resume = () => {
-      if (!document.hidden && !video.dataset.userPaused && !motion.matches) {
-        video.play().catch(() => setPausedByUser(true));
-      }
+
+    const start = () => {
+      if (document.hidden || motion.matches || userPausedRef.current || videoError) return;
+      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      video.play().catch(() => setPausedByUser(true));
     };
-    const onVisibility = () => {
+    const visibility = () => {
       if (document.hidden) video.pause();
-      else resume();
+      else start();
     };
-    const onMotionChange = () => {
-      if (motion.matches) video.pause();
-      else resume();
+    const motionChange = () => {
+      if (motion.matches) { video.pause(); setPausedByUser(true); }
+      else start();
     };
-    const onPlaying = () => setPausedByUser(false);
-    const onPause = () => setPausedByUser(true);
-    document.addEventListener('visibilitychange', onVisibility);
-    motion.addEventListener('change', onMotionChange);
-    video.addEventListener('playing', onPlaying);
-    video.addEventListener('pause', onPause);
-    resume();
+    const playing = () => setPausedByUser(false);
+    const failed = () => { setVideoError(true); setPausedByUser(true); };
+    video.addEventListener('canplay', start);
+    video.addEventListener('playing', playing);
+    video.addEventListener('error', failed);
+    document.addEventListener('visibilitychange', visibility);
+    window.addEventListener('pageshow', start);
+    window.addEventListener('focus', start);
+    motion.addEventListener('change', motionChange);
+    start();
+
     return () => {
-      document.removeEventListener('visibilitychange', onVisibility);
-      motion.removeEventListener('change', onMotionChange);
-      video.removeEventListener('playing', onPlaying);
-      video.removeEventListener('pause', onPause);
+      video.removeEventListener('canplay', start);
+      video.removeEventListener('playing', playing);
+      video.removeEventListener('error', failed);
+      document.removeEventListener('visibilitychange', visibility);
+      window.removeEventListener('pageshow', start);
+      window.removeEventListener('focus', start);
+      motion.removeEventListener('change', motionChange);
     };
-  }, []);
+  }, [videoError]);
 
   const toggleVideo = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) {
-      delete video.dataset.userPaused;
-      video.play().then(() => setPausedByUser(false)).catch(() => setPausedByUser(true));
-    } else {
-      video.dataset.userPaused = 'true';
+    if (!video.paused) {
+      userPausedRef.current = true;
       video.pause();
       setPausedByUser(true);
+      return;
     }
+    userPausedRef.current = false;
+    setVideoError(false);
+    video.muted = true;
+    if (video.error) video.load();
+    video.play().then(() => setPausedByUser(false)).catch(() => setPausedByUser(true));
   };
 
   return (
@@ -73,13 +88,12 @@ export default function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           disablePictureInPicture
           aria-hidden="true"
-          onLoadedData={(event) => { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) event.currentTarget.play().catch(() => setPausedByUser(true)); }}
           className="hero-background-video absolute inset-0 h-full w-full object-cover object-center"
         >
-          <source src="/videos/home-hero.mp4?v=20261130b" type="video/mp4" />
+          <source src="/videos/home-hero.mp4?v=20261130c" type="video/mp4" />
         </video>
       </div>
       <div
@@ -92,7 +106,7 @@ export default function Hero() {
       <button
         type="button"
         onClick={toggleVideo}
-        aria-label={pausedByUser ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo'}
+        aria-label={videoError ? 'Tentar carregar vídeo novamente' : pausedByUser ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo'}
         aria-pressed={pausedByUser}
         className="hero-video-toggle absolute bottom-4 right-4 z-20 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#dfbd7c]/50 bg-[#071318]/80 text-[#f4ddaf] backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4ddaf] md:bottom-7 md:right-7"
       >
