@@ -13,6 +13,7 @@ import CategoryGallery from '@/components/CategoryGallery';
 import GaleriaObrasVivas from '@/components/GaleriaObrasVivas';
 import AcervoArtisticoGallery from '@/components/AcervoArtisticoGallery';
 import ArtworkFrame from '@/components/ArtworkFrame';
+import OrnateCard from '@/components/OrnateCard';
 import BriefingBuilder from '@/components/BriefingBuilder';
 import ReviewsAndFaq from '@/components/ReviewsAndFaq';
 import Footer from '@/components/Footer';
@@ -134,7 +135,10 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-4"><Link href="/fim-de-ano" className="button-gold inline-flex">Ver atrações de fim de ano ↗</Link><Link href="/natal" className="inline-flex items-center text-sm text-champagne-gold hover:underline">Especial de Natal ↗</Link></div>
           </div>
           <div className="mx-auto w-full max-w-[420px]">
-            <ArtworkFrame src="/images/fim-de-ano/dionisio_escultura_nova.webp" alt="Dionísio — estátua viva clássica em evento" sizes="(max-width: 1023px) 90vw, 420px" label="Dionísio · Celebre com arte viva" />
+            <OrnateCard>
+              <ArtworkFrame src="/images/fim-de-ano/dionisio_escultura_nova.webp" alt="Dionísio — estátua viva clássica em evento" sizes="(max-width: 1023px) 90vw, 420px" maxHeight={420} />
+              <p className="mt-3 text-center font-serif text-sm text-[#ebd5aa]">Dionísio · Celebre com arte viva</p>
+            </OrnateCard>
           </div>
         </div>
       </section>
