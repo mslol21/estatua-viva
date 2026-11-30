@@ -136,7 +136,7 @@ export default function Home() {
           </div>
           <div className="mx-auto w-full max-w-[420px]">
             <OrnateCard>
-              <ArtworkFrame src="/images/fim-de-ano/dionisio_escultura_nova.webp" alt="Dionísio — estátua viva clássica em evento" sizes="(max-width: 1023px) 90vw, 420px" maxHeight={420} />
+              <ArtworkFrame src="/images/fim-de-ano/dionisio_escultura_nova.webp" alt="Dionísio — estátua viva clássica em evento" inCard sizes="(max-width: 1023px) 90vw, 420px" maxHeight={420} />
               <p className="mt-3 text-center font-serif text-sm text-[#ebd5aa]">Dionísio · Celebre com arte viva</p>
             </OrnateCard>
           </div>
