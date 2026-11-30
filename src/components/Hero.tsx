@@ -3,37 +3,54 @@
 import Image from 'next/image';
 import HeroAtmosphereCanvas from './motion/HeroAtmosphereCanvas';
 import { trackLeadAndOpenWhatsApp } from '@/lib/tracking';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star } from 'lucide-react';
 
 const REVIEWS_URL = 'https://www.google.com/search?kgmid=/g/11yfq6b8js&hl=pt-BR&q=Est%C3%A1tua+viva';
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   return (
     <section ref={heroRef} aria-labelledby="hero-title" className="hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 bg-[#061217]" />
-      <div aria-hidden="true" className="hero-immersive-background pointer-events-none absolute inset-0 -z-20 overflow-hidden">
-        {/* Imagem real do acervo como fallback enquanto o vídeo carrega ou em caso de erro. */}
-        <Image src="/brand/hero-bronze.jpg" alt="" fill priority quality={65} sizes="100vw" className="hero-immersive-image object-cover" />
+      <div
+        aria-hidden="true"
+        className="hero-immersive-background pointer-events-none absolute inset-0 -z-20 overflow-hidden"
+        style={{ left: 0, maskImage: 'none', WebkitMaskImage: 'none' }}
+      >
+        {/* Keep the original artwork visible until playback starts and as a fallback. */}
+        <Image
+          src="/brand/hero-bronze.jpg"
+          alt=""
+          fill
+          priority
+          quality={65}
+          sizes="100vw"
+          className={`hero-immersive-image object-cover transition-opacity duration-700 ${videoPlaying ? 'opacity-0' : 'opacity-100'}`}
+        />
         <video
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster="/brand/hero-bronze.jpg"
           disablePictureInPicture
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center motion-reduce:hidden"
-          onError={(event) => { event.currentTarget.style.display = 'none'; }}
+          onPlaying={() => setVideoPlaying(true)}
+          onError={() => setVideoPlaying(false)}
+          className="absolute inset-0 z-[1] h-full w-full object-cover object-center motion-reduce:hidden"
         >
           <source src="/videos/home-hero.mp4" type="video/mp4" />
         </video>
       </div>
-      <div aria-hidden="true" className="hero-immersive-shade pointer-events-none absolute inset-0 z-[2] opacity-50" />
-      <div aria-hidden="true" className="hero-immersive-light pointer-events-none absolute inset-0 z-[2] opacity-40" />
+      <div
+        aria-hidden="true"
+        className="hero-video-shade pointer-events-none absolute inset-0 z-[2]"
+      />
+      <div aria-hidden="true" className="hero-immersive-light pointer-events-none absolute inset-0 z-[2] opacity-30" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 -z-10 h-[32rem] w-[32rem] rounded-full bg-[#d3af6c]/10 blur-[110px]" />
       <HeroAtmosphereCanvas hero={heroRef} />
       <div className="site-container relative z-10">
