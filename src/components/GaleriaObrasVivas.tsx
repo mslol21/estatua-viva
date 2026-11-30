@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import ArtworkFrame from '@/components/ArtworkFrame';
-import OrnateCard from '@/components/OrnateCard';
 import { ArrowUpRight } from 'lucide-react';
 
 const obras = [
@@ -30,10 +29,11 @@ export default function GaleriaObrasVivas() {
         </div>
         <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {obras.map((obra) => (
-            <OrnateCard key={obra.src}>
-              <ArtworkFrame src={obra.src} alt={obra.title + ' — ' + obra.detail.toLowerCase() + ', fotografia do acervo artístico'} label={obra.title} inCard sizes="(max-width: 639px) 48vw, (max-width: 1023px) 45vw, 24vw" />
-              <p className="line-clamp-2 shrink-0 text-center text-[clamp(0.64rem,0.9vw,0.75rem)] leading-snug text-stone-warm">{obra.detail}</p>
-            </OrnateCard>
+            <article key={obra.src} className="flex min-w-0 flex-col rounded-xl bg-[#0b1b20] p-3 sm:p-4">
+              <ArtworkFrame src={obra.src} alt={obra.title + ' — ' + obra.detail.toLowerCase() + ', fotografia do acervo artístico'} sizes="(max-width: 639px) 48vw, (max-width: 1023px) 45vw, 24vw" />
+              <h3 className="mt-3 text-center font-serif text-base text-[#ebd5aa]">{obra.title}</h3>
+              <p className="mt-1 line-clamp-2 shrink-0 text-center text-[clamp(0.64rem,0.9vw,0.75rem)] leading-snug text-stone-warm">{obra.detail}</p>
+            </article>
           ))}
         </div>
         <p className="mt-8 text-xs text-stone-warm">Imagens do acervo fornecido pela produção. Personagens, figurinos e apresentações sujeitos à disponibilidade e à avaliação técnica de cada evento.</p>
