@@ -20,7 +20,7 @@ export default function AcervoArtisticoGallery({ categories, compact=false, show
         </div>
         <div className="mt-10 space-y-12">
           {groups.map(group => {
-            const photos = getAvailableArchivePhotos(group.key).slice(0,compact ? 3 : 8);
+            const photos = getAvailableArchivePhotos(group.key).slice(0,compact && group.key !== 'classicas-evento' ? 3 : 8);
             if(!photos.length) return null;
             return (
               <div key={group.key}>
