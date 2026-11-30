@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import { useState } from 'react';
 
 const galleries: Record<string, { label: string; photos: [string, string][] }> = {
@@ -366,9 +366,8 @@ export default function OriginalPhotoGallery({ category }: { category: string })
       <p className="mt-3 max-w-xl text-sm leading-6 text-[#d5d7cf]">Conheça mais apresentações e personagens do nosso acervo.</p>
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 sm:gap-5">
         {photos.map(([path, alt]) => (
-          <a key={path} href={path} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar foto: ${alt}`} className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#dfbd7c]/25 bg-[#102329] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0d49a]">
-            <Image src={path} alt={alt} fill sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#031014]/55 to-transparent" />
+          <a key={path} href={path} target="_blank" rel="noopener noreferrer" aria-label={`Ampliar foto: ${alt}`} className="group block min-w-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0d49a]">
+            <ArtworkFrame src={path} alt={alt} sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw" />
           </a>
         ))}
       </div>
