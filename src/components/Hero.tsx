@@ -1,16 +1,25 @@
 'use client';
 
-import Image from 'next/image';
 import HeroAtmosphereCanvas from './motion/HeroAtmosphereCanvas';
 import { trackLeadAndOpenWhatsApp } from '@/lib/tracking';
-import { useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star } from 'lucide-react';
 
 const REVIEWS_URL = 'https://www.google.com/search?kgmid=/g/11yfq6b8js&hl=pt-BR&q=Est%C3%A1tua+viva';
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
-  const [videoPlaying, setVideoPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.play().catch(() => {
+      // Some browsers require a user gesture; the source remains available.
+    });
+  }, []);
 
   return (
     <section ref={heroRef} aria-labelledby="hero-title" className="hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15">
@@ -20,17 +29,8 @@ export default function Hero() {
         className="hero-immersive-background pointer-events-none absolute inset-0 z-0 overflow-hidden"
         style={{ left: 0, maskImage: 'none', WebkitMaskImage: 'none' }}
       >
-        {/* Keep the original artwork visible until playback starts and as a fallback. */}
-        <Image
-          src="/brand/hero-bronze.jpg"
-          alt=""
-          fill
-          priority
-          quality={65}
-          sizes="100vw"
-          className={`hero-immersive-image object-cover transition-opacity duration-700 ${videoPlaying ? 'opacity-0' : 'opacity-100'}`}
-        />
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
@@ -38,11 +38,10 @@ export default function Hero() {
           preload="auto"
           disablePictureInPicture
           aria-hidden="true"
-          onPlaying={() => setVideoPlaying(true)}
-          onError={() => setVideoPlaying(false)}
-          className="absolute inset-0 z-[1] h-full w-full object-cover object-center motion-reduce:hidden"
+          onLoadedData={(event) => { event.currentTarget.play().catch(() => {}); }}
+          className="absolute inset-0 h-full w-full object-cover object-center"
         >
-          <source src="/videos/home-hero.mp4" type="video/mp4" />
+          <source src="/videos/home-hero.mp4?v=20261130" type="video/mp4" />
         </video>
       </div>
       <div
