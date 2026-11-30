@@ -135,7 +135,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-4"><Link href="/fim-de-ano" className="button-gold inline-flex">Ver atrações de fim de ano ↗</Link><Link href="/natal" className="inline-flex items-center text-sm text-champagne-gold hover:underline">Especial de Natal ↗</Link></div>
           </div>
           <div className="mx-auto w-full max-w-[420px]">
-            <ArtworkFrame src="/images/fim-de-ano/dionisio_escultura_nova.webp" alt="Dionísio — estátua viva clássica em evento" sizes="(max-width: 640px) 90vw, 420px" label="Dionísio · Celebre com arte viva" maxHeight={560} />
+            <ArtworkFrame src="/images/fim-de-ano/dionisio_escultura_nova.webp" alt="Dionísio — estátua viva clássica em evento" sizes="(max-width: 640px) 90vw, 420px" label="Celebre com arte viva" maxHeight={560} />
           </div>
         </div>
       </section>
