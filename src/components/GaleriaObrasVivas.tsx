@@ -28,11 +28,11 @@ export default function GaleriaObrasVivas() {
             Conheça as atrações <ArrowUpRight size={16}/>
           </Link>
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {obras.map((obra) => (
             <OrnateCard key={obra.src}>
-              <ArtworkFrame src={obra.src} alt={obra.title + ' — ' + obra.detail.toLowerCase() + ', fotografia do acervo artístico'} label={obra.title} sizes="(max-width: 639px) 48vw, (max-width: 1023px) 45vw, 24vw" />
-              <p className="mt-2 text-center text-xs text-stone-warm">{obra.detail}</p>
+              <ArtworkFrame src={obra.src} alt={obra.title + ' — ' + obra.detail.toLowerCase() + ', fotografia do acervo artístico'} label={obra.title} inCard sizes="(max-width: 639px) 48vw, (max-width: 1023px) 45vw, 24vw" />
+              <p className="line-clamp-2 shrink-0 text-center text-[clamp(0.64rem,0.9vw,0.75rem)] leading-snug text-stone-warm">{obra.detail}</p>
             </OrnateCard>
           ))}
         </div>
