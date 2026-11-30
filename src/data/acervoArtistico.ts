@@ -7,13 +7,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export type ArchiveCategory = 'bailarina' | 'esculturas' | 'quadros-vivos' | 'corporativos' | 'culturais' | 'personagens' | 'bastidores';
+export type ArchiveCategory = 'bailarina' | 'classicas-evento' | 'esculturas' | 'quadros-vivos' | 'corporativos' | 'culturais' | 'personagens' | 'bastidores';
 export type ArchivePhoto = { src: string; title: string; alt: string; category: ArchiveCategory; caption: string; kind?: 'editorial' | 'artwork' };
 const fromArchive = (slug: string) => `/images/acervo-2026/${slug}.webp`;
 const item = (slug: string, title: string, category: ArchiveCategory, caption: string, kind: 'editorial' | 'artwork' = 'artwork'): ArchivePhoto =>
   ({ src: fromArchive(slug), title, category, alt: title + ' — foto real do acervo da Estátua Viva Produções', caption, kind });
 
 export const newArchivePhotos: ArchivePhoto[] = [
+  item('esculturas-classicas-dupla-evento','Dupla Escultural — Recepção','classicas-evento','Composição com personagem clássico e escultura com lira em evento'),
+  item('esculturas-classicas-personagem-uvas','Personagem Clássico — Uvas','classicas-evento','Estátua viva em recepção com figurino e elementos de uvas'),
+  item('esculturas-classicas-musa-lira','Escultura Viva com Lira','classicas-evento','Personagem escultural com lira dourada e cenário artístico'),
+  item('esculturas-classicas-personagem-recepcao','Arte Viva em Celebração','classicas-evento','Personagem clássico em apresentação durante uma celebração'),
   item('dupla-esculturas-recepcao','Dupla Escultural','esculturas','Dois artistas caracterizados em uma composição de recepção'),
   item('personagem-classico-uvas','Personagem Clássico','esculturas','Detalhe de figurino clássico com elementos de uvas'),
   item('dupla-catrinas-tematicas','Catrinas Temáticas','personagens','Caracterizações temáticas com maquiagem e flores'),
@@ -59,6 +63,7 @@ const existingFallback: ArchivePhoto[] = [
 
 export const galleryCategories: { key:ArchiveCategory; title:string; description:string }[] = [
   {key:'bailarina',title:'Bailarina Prateada',description:'Diferentes poses e composições da mesma personagem'},
+  {key:'classicas-evento',title:'Esculturas Clássicas em Eventos',description:'Quatro fotografias reais da apresentação com personagens clássicos e escultura com lira'},
   {key:'esculturas',title:'Esculturas Vivas',description:'Personagens esculturais, pedra, ouro e composições clássicas'},
   {key:'quadros-vivos',title:'Quadros Vivos',description:'Composições cênicas e referências às artes visuais'},
   {key:'corporativos',title:'Recepções e Palco',description:'Performances e presenças artísticas em eventos'},
