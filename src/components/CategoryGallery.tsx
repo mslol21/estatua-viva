@@ -98,10 +98,10 @@ export default function CategoryGallery() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
           {ARTISTIC_LINES.map((line) => (
-            <OrnateCard key={line.id} className="motion-collectible group">
+            <OrnateCard key={line.id} className="motion-collectible group" variant="fluid">
               <div>
                 <div className="mb-4 relative">
-                  <ArtworkFrame src={line.image} alt={`${line.name} — ${line.badge}`} inCard sizes="(max-width: 639px) 92vw, (max-width: 1023px) 48vw, 31vw" />
+                  <ArtworkFrame src={line.image} alt={`${line.name} — ${line.badge}`} sizes="(max-width: 639px) 92vw, (max-width: 1023px) 48vw, 31vw" />
                   <span className="absolute top-5 left-5 z-20 rounded-full border border-[#dfbd7c]/50 bg-[#071318]/90 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-widest text-[#ffe6a3]">
                     {line.badge}
                   </span>
