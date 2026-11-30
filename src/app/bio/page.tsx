@@ -72,7 +72,7 @@ export default function BioHubPage() {
         <div>
           {/* 1. CABEÇALHO DE AUTORIDADE COM LOGO OFICIAL & PROVA SOCIAL */}
           <header className="flex flex-col items-center text-center mb-6">
-            {/* Official portrait artwork, distinct from the brand logo. */}
+            {/* Official dark-green and gold EV brand mark. */}
             <Link
               href="/"
               aria-label="Ir para a página inicial"
@@ -80,12 +80,12 @@ export default function BioHubPage() {
             >
               <div className="relative mx-auto h-[172px] w-[172px] overflow-hidden rounded-full border-2 border-[#dfbd7c]/75 bg-[#071318] shadow-[0_0_0_6px_rgba(223,189,124,0.08),0_12px_40px_rgba(0,0,0,0.5),0_0_30px_rgba(223,189,124,0.18)] transition-transform duration-300 group-hover:scale-[1.04] sm:h-[190px] sm:w-[190px]">
                 <Image
-                  src="/brand/perfil-oficial.webp"
-                  alt="Imagem de perfil oficial da Estátua Viva Produções"
+                  src="/brand/ev-social.webp"
+                  alt="Logomarca Estátua Viva Produções em dourado sobre fundo verde-escuro"
                   fill
                   priority
                   sizes="(max-width: 640px) 172px, 190px"
-                  className="object-cover object-center"
+                  className="object-contain object-center"
                 />
               </div>
             </Link>
