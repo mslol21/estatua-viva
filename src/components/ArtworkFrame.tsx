@@ -11,47 +11,49 @@ type ArtworkFrameProps = {
   className?: string;
   label?: string;
   aspect?: 'portrait' | 'square';
+  maxHeight?: number;
 };
 
 /**
- * Fit the ornate EV moulding to the source photo's actual aspect ratio.
- * The portrait is fully visible; frame and photograph always share the
- * same responsive geometry, with no overhanging horizontal bars.
+ * Photo and ornament occupy the exact same canvas.
+ * The width is capped from the original photo aspect ratio so portrait
+ * photographs cannot grow taller than their card or featured-hero area.
  */
 export default function ArtworkFrame({
   src, alt, sizes = '(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw',
-  priority = false, className = '', label, aspect = 'portrait',
+  priority = false, className = '', label, aspect = 'portrait', maxHeight = 420,
 }: ArtworkFrameProps) {
   const [measured, setMeasured] = useState<{ src: string; ratio: number } | null>(null);
   const ratio = measured?.src === src ? measured.ratio : aspect === 'square' ? 1 : 3 / 4;
+  const isMeasured = measured?.src === src;
 
   return (
-    <figure className={`min-w-0 ${className}`}>
+    <figure className={`min-w-0 w-full ${className}`}>
       <div
         className="relative mx-auto w-full overflow-hidden bg-[#071318]"
-        style={{ aspectRatio: String(ratio) }}
+        style={{
+          aspectRatio: String(ratio),
+          maxWidth: `${Math.round(maxHeight * ratio)}px`,
+        }}
       >
-        <div className="absolute inset-[7.5%] overflow-hidden bg-[#0b1a20]">
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes={sizes}
-            className="object-contain object-center"
-            onLoad={(event) => {
-              const img = event.currentTarget;
-              if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-                const nextRatio = img.naturalWidth / img.naturalHeight;
-                setMeasured(current =>
-                  current?.src === src && Math.abs(current.ratio - nextRatio) < 0.001
-                    ? current
-                    : { src, ratio: nextRatio }
-                );
-              }
-            }}
-          />
-        </div>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className={isMeasured ? 'object-cover object-center' : 'object-contain object-center'}
+          onLoad={event => {
+            const image = event.currentTarget;
+            if (image.naturalWidth && image.naturalHeight) {
+              const nextRatio = image.naturalWidth / image.naturalHeight;
+              setMeasured(current =>
+                current?.src === src && Math.abs(current.ratio - nextRatio) < 0.001
+                  ? current : { src, ratio: nextRatio }
+              );
+            }
+          }}
+        />
         <Image
           src="/brand/ev-moldura.webp"
           alt=""
