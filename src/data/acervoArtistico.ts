@@ -29,7 +29,7 @@ export const newArchivePhotos: ArchivePhoto[] = [
   item('quadro-vivo-monet-atelie-original','Quadro Vivo — Ateliê de Época','quadros-vivos','Interação com personagem escultural em cenário de ateliê','editorial'),
   item('quadro-vivo-monet-fonte-original','Quadro Vivo — Fonte e Sombrinha','quadros-vivos','Personagem com figurino de época em cenário com fonte','editorial'),
   item('quadro-vivo-monet-paisagem-original','Quadro Vivo — Paisagem Impressionista','quadros-vivos','Composição fotográfica diante de cenário de pintura','editorial'),
-  item('personagens-estatuas-verdes-rua','Personagens Verdes em Espaço Aberto','culturais','Intervenção artística registrada em área externa'),
+  item('personagens-estatuas-verdes-rua','Soldadinho Verde em Espaço Aberto','culturais','Intervenção artística de estátua viva soldadinho de brinquedo em praça pública'),
   item('grupo-performers-dourados-palco','Elenco Dourado no Palco','corporativos','Performance coletiva com figurinos dourados em palco','editorial'),
   item('personagem-fantastico-escuro','Personagem Fantástico','personagens','Caracterização cênica com asas'),
   item('personagem-fantastico-cenario','Personagem em Cenário Temático','personagens','Figura fantástica em ambiente de apresentação'),
