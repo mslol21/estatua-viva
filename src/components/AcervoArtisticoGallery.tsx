@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import ArtworkFrame from '@/components/ArtworkFrame';
+import OrnateCard from '@/components/OrnateCard';
 import { getAvailableArchivePhotos, galleryCategories, type ArchiveCategory } from '@/data/acervoArtistico';
 
 type Props = { categories?: ArchiveCategory[]; compact?: boolean; showLink?: boolean };
@@ -28,13 +29,13 @@ export default function AcervoArtisticoGallery({ categories, compact=false, show
                 <p className="mt-2 mb-6 text-sm text-stone-warm">{group.description}</p>
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                   {photos.map(photo => (
-                    <article key={photo.src} className="min-w-0 rounded-xl bg-[#0a1a1e] p-2 sm:p-3">
+                    <OrnateCard key={photo.src}>
                       <ArtworkFrame src={photo.src} alt={photo.alt} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" />
                       <div className="px-1 pb-2 pt-3">
                         <h4 className="font-serif text-base text-alabaster sm:text-lg">{photo.title}</h4>
                         <p className="mt-1 text-xs leading-relaxed text-stone-warm">{photo.caption}</p>
                       </div>
-                    </article>
+                    </OrnateCard>
                   ))}
                 </div>
               </div>
