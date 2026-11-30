@@ -27,13 +27,13 @@ export default function AcervoArtisticoGallery({ categories, compact=false, show
               <div key={group.key}>
                 <h3 className="font-serif text-2xl sm:text-3xl text-alabaster">{group.title}</h3>
                 <p className="mt-2 mb-6 text-sm text-stone-warm">{group.description}</p>
-                <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                   {photos.map(photo => (
                     <OrnateCard key={photo.src}>
-                      <ArtworkFrame src={photo.src} alt={photo.alt} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" />
-                      <div className="px-1 pb-2 pt-3">
-                        <h4 className="font-serif text-base text-alabaster sm:text-lg">{photo.title}</h4>
-                        <p className="mt-1 text-xs leading-relaxed text-stone-warm">{photo.caption}</p>
+                      <ArtworkFrame src={photo.src} alt={photo.alt} inCard sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" />
+                      <div className="min-w-0 shrink-0 text-center">
+                        <h4 className="font-serif text-[clamp(0.86rem,1.3vw,1.05rem)] leading-tight text-alabaster line-clamp-2">{photo.title}</h4>
+                        <p className="mt-1 line-clamp-2 text-[clamp(0.64rem,0.9vw,0.75rem)] leading-snug text-stone-warm">{photo.caption}</p>
                       </div>
                     </OrnateCard>
                   ))}
