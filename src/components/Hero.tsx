@@ -18,16 +18,32 @@ export default function Hero() {
     video.muted = true;
     video.defaultMuted = true;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) { video.pause(); return; }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !document.hidden && !video.dataset.userPaused) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
+    const resume = () => {
+      if (!document.hidden && !video.dataset.userPaused && !motion.matches) {
+        video.play().catch(() => setPausedByUser(true));
       }
-    }, { threshold: 0.05 });
-    observer.observe(video);
-    return () => observer.disconnect();
+    };
+    const onVisibility = () => {
+      if (document.hidden) video.pause();
+      else resume();
+    };
+    const onMotionChange = () => {
+      if (motion.matches) video.pause();
+      else resume();
+    };
+    const onPlaying = () => setPausedByUser(false);
+    const onPause = () => setPausedByUser(true);
+    document.addEventListener('visibilitychange', onVisibility);
+    motion.addEventListener('change', onMotionChange);
+    video.addEventListener('playing', onPlaying);
+    video.addEventListener('pause', onPause);
+    resume();
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      motion.removeEventListener('change', onMotionChange);
+      video.removeEventListener('playing', onPlaying);
+      video.removeEventListener('pause', onPause);
+    };
   }, []);
 
   const toggleVideo = () => {
@@ -35,7 +51,7 @@ export default function Hero() {
     if (!video) return;
     if (video.paused) {
       delete video.dataset.userPaused;
-      video.play().then(() => setPausedByUser(false)).catch(() => {});
+      video.play().then(() => setPausedByUser(false)).catch(() => setPausedByUser(true));
     } else {
       video.dataset.userPaused = 'true';
       video.pause();
@@ -60,10 +76,10 @@ export default function Hero() {
           preload="auto"
           disablePictureInPicture
           aria-hidden="true"
-          onLoadedData={(event) => { event.currentTarget.play().catch(() => {}); }}
+          onLoadedData={(event) => { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) event.currentTarget.play().catch(() => setPausedByUser(true)); }}
           className="hero-background-video absolute inset-0 h-full w-full object-cover object-center"
         >
-          <source src="/videos/home-hero.mp4?v=20261130" type="video/mp4" />
+          <source src="/videos/home-hero.mp4?v=20261130b" type="video/mp4" />
         </video>
       </div>
       <div
