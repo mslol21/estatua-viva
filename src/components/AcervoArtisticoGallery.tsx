@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import ArtworkFrame from '@/components/ArtworkFrame';
-import OrnateCard from '@/components/OrnateCard';
 import { getAvailableArchivePhotos, galleryCategories, type ArchiveCategory } from '@/data/acervoArtistico';
 
 type Props = { categories?: ArchiveCategory[]; compact?: boolean; showLink?: boolean };
@@ -29,13 +28,13 @@ export default function AcervoArtisticoGallery({ categories, compact=false, show
                 <p className="mt-2 mb-6 text-sm text-stone-warm">{group.description}</p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                   {photos.map(photo => (
-                    <OrnateCard key={photo.src}>
-                      <ArtworkFrame src={photo.src} alt={photo.alt} inCard sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" />
-                      <div className="min-w-0 shrink-0 text-center">
+                    <article key={photo.src} className="flex min-w-0 flex-col rounded-xl bg-[#0b1b20] p-3 sm:p-4">
+                      <ArtworkFrame src={photo.src} alt={photo.alt} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw" />
+                      <div className="min-w-0 pt-3 text-center">
                         <h4 className="font-serif text-[clamp(0.86rem,1.3vw,1.05rem)] leading-tight text-alabaster line-clamp-2">{photo.title}</h4>
                         <p className="mt-1 line-clamp-2 text-[clamp(0.64rem,0.9vw,0.75rem)] leading-snug text-stone-warm">{photo.caption}</p>
                       </div>
-                    </OrnateCard>
+                    </article>
                   ))}
                 </div>
               </div>
