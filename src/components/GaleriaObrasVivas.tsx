@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ArtworkFrame from '@/components/ArtworkFrame';
+import OrnateCard from '@/components/OrnateCard';
 import { ArrowUpRight } from 'lucide-react';
 
 const obras = [
@@ -29,10 +30,10 @@ export default function GaleriaObrasVivas() {
         </div>
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {obras.map((obra) => (
-            <article key={obra.src} className="min-w-0">
+            <OrnateCard key={obra.src}>
               <ArtworkFrame src={obra.src} alt={obra.title + ' — ' + obra.detail.toLowerCase() + ', fotografia do acervo artístico'} label={obra.title} sizes="(max-width: 639px) 48vw, (max-width: 1023px) 45vw, 24vw" />
               <p className="mt-2 text-center text-xs text-stone-warm">{obra.detail}</p>
-            </article>
+            </OrnateCard>
           ))}
         </div>
         <p className="mt-8 text-xs text-stone-warm">Imagens do acervo fornecido pela produção. Personagens, figurinos e apresentações sujeitos à disponibilidade e à avaliação técnica de cada evento.</p>
