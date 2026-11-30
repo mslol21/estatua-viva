@@ -222,14 +222,16 @@ export default function CharacterCatalog() {
                     onClick={() => openCharacterModal(character)}
                     className="cinematic-card-image relative aspect-[3/4] w-full overflow-hidden bg-charcoal cursor-pointer"
                   >
-                    <Image
-                      src={character.imageUrl}
-                      alt={character.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-center grayscale-[0.3] contrast-[1.08] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent opacity-85 group-hover:opacity-70 transition-opacity" />
+                    <div className="absolute inset-[6%] overflow-hidden bg-[#071318]">
+                      <Image
+                        src={character.imageUrl}
+                        alt={character.name}
+                        fill
+                        sizes="(max-width: 640px) 82vw, (max-width: 1024px) 45vw, 23vw"
+                        className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-[url('/brand/ev-moldura.webp')] bg-[length:100%_100%] bg-center bg-no-repeat" />
 
                     {/* Category or Case Badge with Color Accent */}
                     <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-20">
