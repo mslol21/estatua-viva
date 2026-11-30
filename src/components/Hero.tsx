@@ -2,24 +2,46 @@
 
 import HeroAtmosphereCanvas from './motion/HeroAtmosphereCanvas';
 import { trackLeadAndOpenWhatsApp } from '@/lib/tracking';
-import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star, Pause, Play } from 'lucide-react';
 
 const REVIEWS_URL = 'https://www.google.com/search?kgmid=/g/11yfq6b8js&hl=pt-BR&q=Est%C3%A1tua+viva';
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [pausedByUser, setPausedByUser] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     video.muted = true;
     video.defaultMuted = true;
-    video.play().catch(() => {
-      // Some browsers require a user gesture; the source remains available.
-    });
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) { video.pause(); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !document.hidden && !video.dataset.userPaused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    }, { threshold: 0.05 });
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      delete video.dataset.userPaused;
+      video.play().then(() => setPausedByUser(false)).catch(() => {});
+    } else {
+      video.dataset.userPaused = 'true';
+      video.pause();
+      setPausedByUser(true);
+    }
+  };
 
   return (
     <section ref={heroRef} aria-labelledby="hero-title" className="hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15">
@@ -39,7 +61,7 @@ export default function Hero() {
           disablePictureInPicture
           aria-hidden="true"
           onLoadedData={(event) => { event.currentTarget.play().catch(() => {}); }}
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="hero-background-video absolute inset-0 h-full w-full object-cover object-center"
         >
           <source src="/videos/home-hero.mp4?v=20261130" type="video/mp4" />
         </video>
@@ -50,9 +72,18 @@ export default function Hero() {
       />
       <div aria-hidden="true" className="hero-immersive-light pointer-events-none absolute inset-0 z-[2] opacity-30" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 -z-10 h-[32rem] w-[32rem] rounded-full bg-[#d3af6c]/10 blur-[110px]" />
-      <HeroAtmosphereCanvas hero={heroRef} />
+      <div className="hidden md:block"><HeroAtmosphereCanvas hero={heroRef} /></div>
+      <button
+        type="button"
+        onClick={toggleVideo}
+        aria-label={pausedByUser ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo'}
+        aria-pressed={pausedByUser}
+        className="hero-video-toggle absolute bottom-4 right-4 z-20 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#dfbd7c]/50 bg-[#071318]/80 text-[#f4ddaf] backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4ddaf] md:bottom-7 md:right-7"
+      >
+        {pausedByUser ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+      </button>
       <div className="site-container relative z-10">
-        <div className="grid min-h-[100svh] items-center gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-12 lg:py-20">
+        <div className="hero-content-grid grid min-h-[100svh] items-center gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-12 lg:py-20">
           <div className="hero-copy-entry relative z-10 w-full max-w-[680px]"><div className="hero-copy-motion">
             <div data-hero-reveal className="mb-7 inline-flex max-w-full items-center gap-2 rounded-full border border-[#dfbd7c]/30 bg-[#102b30]/75 px-4 py-2 text-xs leading-relaxed text-[#ead4a9] shadow-lg backdrop-blur-sm sm:text-sm">
               <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-[#dfbd7c]" strokeWidth={1.6} />
@@ -67,14 +98,14 @@ export default function Hero() {
               <a href="https://wa.me/5511937765250" onClick={(event) => { event.preventDefault(); trackLeadAndOpenWhatsApp({ message: "Olá! Gostaria de solicitar um orçamento para uma performance de estátua viva ou personagem. Meu evento será em [cidade], na data [data], e é do tipo [tipo de evento].", leadSource: "hero", leadLabel: "consultar_no_whatsapp" }); }} data-conversion="whatsapp_hero" className="hero-gold-button group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full bg-[#dfbd7c] px-7 py-4 text-sm font-semibold text-[#071519] shadow-[0_10px_35px_rgba(211,175,108,0.20)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f0d49a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0d49a]">Solicitar orçamento <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={1.8} /></a>
               <a href="#acervo" className="group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full border border-[#dfbd7c]/50 bg-transparent px-7 py-4 text-sm font-medium text-[#f5eee0] transition duration-300 hover:border-[#dfbd7c] hover:bg-[#dfbd7c]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0d49a]">Conheça os personagens <ArrowDown aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1 motion-reduce:transition-none" strokeWidth={1.8} /></a>
             </div>
-            <div className="mt-8 flex flex-col gap-4 border-t border-[#dfbd7c]/20 pt-6 text-sm text-[#d8d5cb] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+            <div className="hero-trust mt-8 flex flex-col gap-4 border-t border-[#dfbd7c]/20 pt-6 text-sm text-[#d8d5cb] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
               <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-[#f1d49d]"><Star aria-hidden="true" className="h-4 w-4 shrink-0 fill-[#dfbd7c] text-[#dfbd7c]" /><span><strong className="font-semibold text-[#f4dfb7]">5,0 no Google</strong> <span className="text-[#e3c580]" aria-label="5 estrelas">★★★★★</span> <span className="text-[#c6c8be]">· veja as avaliações</span></span></a>
               <div className="inline-flex items-center gap-2"><Drama aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[#dfbd7c]" strokeWidth={1.6} /><span>Mais de 20 anos de performances desde 2005</span></div>
             </div>
           </div></div>
 
         </div>
-        <div className="flex items-center justify-between gap-4 border-t border-[#dfbd7c]/20 py-5 text-[10px] font-medium uppercase tracking-[0.15em] text-[#c5b28e]"><span className="hero-ticker"><span className="hero-ticker-track"><span>Performances vivas desde 2005 · Personagens para festas e eventos · Casamentos, feiras e eventos corporativos · Direção artística Rodolfo Valentino ·&nbsp;</span><span aria-hidden="true">Performances vivas desde 2005 · Personagens para festas e eventos · Casamentos, feiras e eventos corporativos · Direção artística Rodolfo Valentino ·&nbsp;</span></span></span><a href="#experiencias" className="inline-flex items-center gap-2 text-[#ead9b7] transition-colors hover:text-white"><span>Descubra mais</span><ArrowDown aria-hidden="true" className="h-4 w-4" /></a></div>
+        <div className="hero-bottom-strip flex items-center justify-between gap-4 border-t border-[#dfbd7c]/20 py-5 text-[10px] font-medium uppercase tracking-[0.15em] text-[#c5b28e]"><span className="hero-ticker"><span className="hero-ticker-track"><span>Performances vivas desde 2005 · Personagens para festas e eventos · Casamentos, feiras e eventos corporativos · Direção artística Rodolfo Valentino ·&nbsp;</span><span aria-hidden="true">Performances vivas desde 2005 · Personagens para festas e eventos · Casamentos, feiras e eventos corporativos · Direção artística Rodolfo Valentino ·&nbsp;</span></span></span><a href="#experiencias" className="inline-flex items-center gap-2 text-[#ead9b7] transition-colors hover:text-white"><span>Descubra mais</span><ArrowDown aria-hidden="true" className="h-4 w-4" /></a></div>
       </div>
     </section>
   );
