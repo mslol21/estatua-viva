@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, MouseEvent } from 'react';
 import Image from 'next/image';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import { motion } from 'framer-motion';
 import { CHARACTERS, Character } from '@/data/portfolioData';
 import { ArrowUpRight, Check, Eye, X, Clock, Sparkles, UserCheck, Shield, ChevronLeft, ChevronRight, Copy, CheckCheck, LayoutGrid, Orbit } from 'lucide-react';
@@ -220,28 +221,15 @@ export default function CharacterCatalog() {
                   {/* Image Container with Rest vs Hover Contrast */}
                   <div
                     onClick={() => openCharacterModal(character)}
-                    className="cinematic-card-image relative aspect-[3/4] w-full overflow-hidden bg-charcoal cursor-pointer"
+                    className="cinematic-card-image relative w-full overflow-hidden bg-charcoal cursor-pointer"
                   >
-                    <div className="absolute inset-[6%] overflow-hidden bg-[#071318]">
-                      <Image
-                        src={character.imageUrl}
-                        alt={character.name}
-                        fill
-                        sizes="(max-width: 640px) 82vw, (max-width: 1024px) 45vw, 23vw"
-                        className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    </div>
-                    <Image
-                      src="/brand/ev-moldura.webp"
-                      alt=""
-                      fill
-                      unoptimized
-                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 25vw"
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 z-10 object-fill"
+                    <ArtworkFrame
+                      src={character.imageUrl}
+                      alt={character.name}
+                      sizes="(max-width: 640px) 82vw, (max-width: 1024px) 45vw, 23vw"
                     />
 
-                    {/* Category or Case Badge with Color Accent */}
+                                        {/* Category or Case Badge with Color Accent */}
                     <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-20">
                       <span
                         className="font-mono text-[9px] uppercase tracking-widest text-alabaster bg-obsidian/90 px-2.5 py-1 border backdrop-blur-md"
