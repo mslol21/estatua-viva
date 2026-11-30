@@ -348,14 +348,11 @@ export default function CharacterCatalog() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">
                   {/* Photo Gallery with Thumbnail switcher */}
                   <div className="lg:col-span-5 flex flex-col gap-3">
-                    <div className="relative aspect-[3/4] w-full border border-alabaster/10 overflow-hidden bg-obsidian">
-                      <Image
-                        src={selectedCharacter.gallery[activePhotoIdx] || selectedCharacter.imageUrl}
-                        alt={selectedCharacter.name}
-                        fill
-                        className="object-cover object-center transition-all duration-500"
-                      />
-                    </div>
+                    <ArtworkFrame
+                      src={selectedCharacter.gallery[activePhotoIdx] || selectedCharacter.imageUrl}
+                      alt={selectedCharacter.name}
+                      sizes="(max-width: 1023px) 92vw, 40vw"
+                    />
 
                     {/* Thumbnail strip */}
                     {selectedCharacter.gallery.length > 1 && (
