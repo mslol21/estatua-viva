@@ -48,6 +48,7 @@ const highlights = [
     type: 'Solenidade & Gala',
     image: '/images/acervo-2026/escultura-pedra-lira.webp',
     alt: 'Estátua viva com lira para recepções solenes e celebrações de gala',
+    position: 'top',
     description:
       'Performances de inspiração clássica que valorizam o cenário e a sofisticação do evento com porte estatuário refinado.',
   },
@@ -283,7 +284,7 @@ export default function FimDeAnoPage() {
                   className="neon-gold-card flex flex-col overflow-hidden rounded-2xl border border-champagne-gold/25 bg-[#071318]"
                 >
                   <div className="p-3 pb-0">
-                    <ArtworkFrame src={item.image} alt={item.alt} sizes="(max-width: 639px) 85vw, (max-width: 1023px) 48vw, 20vw" />
+                    <ArtworkFrame src={item.image} alt={item.alt} objectPosition={'position' in item ? item.position : undefined} sizes="(max-width: 639px) 85vw, (max-width: 1023px) 48vw, 20vw" />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <p className="text-[11px] uppercase tracking-wider text-champagne-gold">{item.type}</p>
