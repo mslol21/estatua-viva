@@ -35,7 +35,7 @@ export const newArchivePhotos: ArchivePhoto[] = [
   item('personagem-fantastico-cenario','Personagem em Cenário Temático','personagens','Figura fantástica em ambiente de apresentação'),
   item('personagens-alados-area-publica','Personagens Alados','culturais','Apresentação de personagens alados em espaço aberto'),
   item('elenco-estatuas-grupo-externo','Elenco Escultural','bastidores','Grupo de artistas em caracterização escultural','editorial'),
-  item('trio-esculturas-externo','Trio Escultural','culturais','Três artistas caracterizados em área externa'),
+  item('trio-esculturas-externo','Projeto Cultural — Casa Museu Ema Klabin','culturais','Criação, elaboração e produção geral'),
   item('preparacao-artistas-cena','Preparação de Elenco','bastidores','Registros de caracterização antes da apresentação','editorial'),
   item('caracterizacao-close','Detalhes de Maquiagem','bastidores','Detalhe da maquiagem artística','editorial'),
   item('bastidores-ensaio-espaco-cultural','Registro de Ensaio','bastidores','Preparação do espaço e da composição cênica','editorial'),
