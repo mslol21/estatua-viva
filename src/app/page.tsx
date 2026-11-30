@@ -134,10 +134,12 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-4"><Link href="/fim-de-ano" className="button-gold inline-flex">Ver atrações de fim de ano ↗</Link><Link href="/natal" className="inline-flex items-center text-sm text-champagne-gold hover:underline">Especial de Natal ↗</Link></div>
           </div>
           <div className="mx-auto w-full max-w-[420px]">
-            <div className="rounded-xl bg-[#0b1b20] p-3">
-              <ArtworkFrame src="/images/fim-de-ano/dionisio_escultura_nova.webp" alt="Dionísio — estátua viva clássica em evento" sizes="(max-width: 1023px) 90vw, 420px" maxHeight={420} />
-              <p className="mt-3 text-center font-serif text-sm text-[#ebd5aa]">Dionísio · Celebre com arte viva</p>
-            </div>
+            <figure className="overflow-hidden rounded-[1.5rem] border border-[#dfbd7c]/45 bg-[#0b1b20] p-3 shadow-[0_15px_45px_rgba(0,0,0,0.25)] sm:p-4">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[1rem] bg-[#071318]">
+                <Image src="/images/fim-de-ano/dionisio_escultura_nova.webp" alt="Dionísio — estátua viva clássica em evento" fill sizes="(max-width: 640px) 90vw, 420px" className="object-contain object-center" />
+              </div>
+              <figcaption className="mt-3 text-center font-serif text-sm text-[#ebd5aa]">Dionísio · Celebre com arte viva</figcaption>
+            </figure>
           </div>
         </div>
       </section>
