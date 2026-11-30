@@ -31,15 +31,15 @@ export default function ArtworkFrame({
         className="relative mx-auto aspect-[4/5] w-full max-w-full overflow-hidden rounded-[2rem] shadow-[0_12px_36px_rgba(0,0,0,.45)]"
         style={maxHeight ? { maxWidth: maxHeight * 0.8 } : undefined}
       >
-        {/* The entire photograph fits inside the inner golden frame; portrait and landscape originals are not cropped */}
-        <div className="absolute inset-x-[19.3%] bottom-[22.4%] top-[16.9%] overflow-hidden bg-[#071318]">
+        {/* Safe photo aperture: inset from ornate corner flourishes, preserving faces and costumes without clipping or overlapping the golden details. */}
+        <div className="absolute inset-x-[23.5%] top-[23%] bottom-[27.5%] z-[1] overflow-hidden bg-[#071318]">
           <Image
             src={src}
             alt={alt}
             fill
             priority={priority}
             sizes={sizes}
-            className="object-contain"
+            className="object-contain object-center"
             style={objectPosition ? { objectPosition } : undefined}
           />
         </div>
