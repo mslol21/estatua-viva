@@ -15,7 +15,7 @@ type ArtworkFrameProps = {
 /**
  * EV's authentic ornamental frame belongs to the photograph only.
  * The photo is fully visible inside the central opening; text is rendered
- * by its parent card, outside the frame.
+ * by its parent card, outside the frame. The supplied image contains transparent\n * padding; the overlay is scaled to its actual alpha bounds to meet the\n * dark media canvas edges (source artwork: 900x1200).
  */
 export default function ArtworkFrame({
   src, alt, sizes = '(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 25vw',
@@ -37,7 +37,7 @@ export default function ArtworkFrame({
             className="object-contain object-center"
           />
         </div>
-        <div className="pointer-events-none absolute -inset-[7%] z-10" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
           <Image
             src="/brand/ev-moldura.webp"
             alt=""
@@ -45,6 +45,7 @@ export default function ArtworkFrame({
             unoptimized
             sizes={sizes}
             className="object-fill"
+            style={{ transform: "translateY(1.75%) scale(1.136, 1.286)" }}
           />
         </div>
       </div>
