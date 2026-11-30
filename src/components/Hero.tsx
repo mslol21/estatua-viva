@@ -1,9 +1,12 @@
 'use client';
 
-import HeroAtmosphereCanvas from './motion/HeroAtmosphereCanvas';
+import dynamic from 'next/dynamic';
 import { trackLeadAndOpenWhatsApp } from '@/lib/tracking';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star, Pause, Play } from 'lucide-react';
+
+// Load the desktop-only canvas outside the mobile critical JavaScript path.
+const HeroAtmosphereCanvas = dynamic(() => import('./motion/HeroAtmosphereCanvas'), { ssr: false });
 
 const REVIEWS_URL = 'https://www.google.com/search?kgmid=/g/11yfq6b8js&hl=pt-BR&q=Est%C3%A1tua+viva';
 
@@ -11,6 +14,7 @@ export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [pausedByUser, setPausedByUser] = useState(false);
+  const [showDesktopAtmosphere, setShowDesktopAtmosphere] = useState(false);
 
 
   const [videoError, setVideoError] = useState(false);
@@ -58,6 +62,27 @@ export default function Hero() {
     };
   }, [videoError]);
 
+  // The background video stays independent; expensive canvas effects only mount
+  // on desktop and after initial paint, preserving reduced-motion preferences.
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    const sync = () => {
+      if (timeout) clearTimeout(timeout);
+      if (!media.matches) {
+        setShowDesktopAtmosphere(false);
+        return;
+      }
+      timeout = setTimeout(() => setShowDesktopAtmosphere(true), 1500);
+    };
+    sync();
+    media.addEventListener('change', sync);
+    return () => {
+      if (timeout) clearTimeout(timeout);
+      media.removeEventListener('change', sync);
+    };
+  }, []);
+
   const toggleVideo = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -102,7 +127,7 @@ export default function Hero() {
       />
       <div aria-hidden="true" className="hero-immersive-light pointer-events-none absolute inset-0 z-[2] opacity-30" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 -z-10 h-[32rem] w-[32rem] rounded-full bg-[#d3af6c]/10 blur-[110px]" />
-      <div className="hidden md:block"><HeroAtmosphereCanvas hero={heroRef} /></div>
+      {showDesktopAtmosphere && <div className="hidden md:block"><HeroAtmosphereCanvas hero={heroRef} /></div>}
       <button
         type="button"
         onClick={toggleVideo}
