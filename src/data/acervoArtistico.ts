@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export type ArchiveCategory = 'bailarina' | 'classicas-evento' | 'esculturas' | 'quadros-vivos' | 'corporativos' | 'culturais' | 'personagens' | 'bastidores';
+export type ArchiveCategory = 'bailarina' | 'classicas-evento' | 'sete-pecados' | 'esculturas' | 'quadros-vivos' | 'corporativos' | 'culturais' | 'personagens' | 'bastidores';
 export type ArchivePhoto = { src: string; title: string; alt: string; category: ArchiveCategory; caption: string; kind?: 'editorial' | 'artwork' };
 const fromArchive = (slug: string) => `/images/acervo-2026/${slug}.webp`;
 const item = (slug: string, title: string, category: ArchiveCategory, caption: string, kind: 'editorial' | 'artwork' = 'artwork'): ArchivePhoto =>
@@ -18,6 +18,11 @@ export const newArchivePhotos: ArchivePhoto[] = [
   item('esculturas-classicas-personagem-uvas','Personagem Clássico — Uvas','classicas-evento','Estátua viva em recepção com figurino e elementos de uvas'),
   item('esculturas-classicas-musa-lira','Escultura Viva com Lira','classicas-evento','Personagem escultural com lira dourada e cenário artístico'),
   item('esculturas-classicas-personagem-recepcao','Arte Viva em Celebração','classicas-evento','Personagem clássico em apresentação durante uma celebração'),
+  item('sete-pecados-dupla-palco','Personagens Alegóricos em Cena','sete-pecados','Dupla de personagens de inspiração greco-romana em apresentação sob luz cênica','editorial'),
+  item('sete-pecados-elenco-palco','Elenco dos Sete Pecados','sete-pecados','Composição coletiva de estátuas vivas na performance temática','editorial'),
+  item('sete-pecados-personagem-oferenda','Personagem Alegórico — Oferenda','sete-pecados','Personagem escultural em figurino clássico e iluminação violeta','editorial'),
+  item('sete-pecados-personagem-espelho','Personagem Alegórica — Espelho','sete-pecados','Estátua viva de inspiração clássica com espelho em cenário de luz verde','editorial'),
+  item('sete-pecados-elenco-composicao','Performance Temática — Elenco','sete-pecados','Composição artística coletiva em ambientação cênica vermelha','editorial'),
   item('dupla-esculturas-recepcao','Dupla Escultural','esculturas','Dois artistas caracterizados em uma composição de recepção'),
   item('personagem-classico-uvas','Personagem Clássico','esculturas','Detalhe de figurino clássico com elementos de uvas'),
   item('dupla-catrinas-tematicas','Catrinas Temáticas','personagens','Caracterizações temáticas com maquiagem e flores'),
@@ -64,6 +69,7 @@ const existingFallback: ArchivePhoto[] = [
 export const galleryCategories: { key:ArchiveCategory; title:string; description:string }[] = [
   {key:'bailarina',title:'Bailarina Prateada',description:'Diferentes poses e composições da mesma personagem'},
   {key:'classicas-evento',title:'Esculturas Clássicas em Eventos',description:'Quatro fotografias reais da apresentação com personagens clássicos e escultura com lira'},
+  {key:'sete-pecados',title:'Os Sete Pecados Capitais — Performance Alegórica',description:'Personagens de inspiração greco-romana em uma experiência artística temática'},
   {key:'esculturas',title:'Esculturas Vivas',description:'Personagens esculturais, pedra, ouro e composições clássicas'},
   {key:'quadros-vivos',title:'Quadros Vivos',description:'Composições cênicas e referências às artes visuais'},
   {key:'corporativos',title:'Recepções e Palco',description:'Performances e presenças artísticas em eventos'},
@@ -74,5 +80,6 @@ export const galleryCategories: { key:ArchiveCategory; title:string; description
 
 export function getAvailableArchivePhotos(category: ArchiveCategory): ArchivePhoto[] {
   const uploaded = newArchivePhotos.filter(p => p.category === category && fs.existsSync(path.join(process.cwd(), 'public', p.src.slice(1))));
+  if (category === 'sete-pecados') return uploaded;
   return uploaded.length ? uploaded : existingFallback.filter(p=>p.category===category);
 }
