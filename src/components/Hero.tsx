@@ -14,10 +14,10 @@ export default function Hero() {
 
   return (
     <section ref={heroRef} aria-labelledby="hero-title" className="hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 bg-[#061217]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#061217]" />
       <div
         aria-hidden="true"
-        className="hero-immersive-background pointer-events-none absolute inset-0 -z-20 overflow-hidden"
+        className="hero-immersive-background pointer-events-none absolute inset-0 z-0 overflow-hidden"
         style={{ left: 0, maskImage: 'none', WebkitMaskImage: 'none' }}
       >
         {/* Keep the original artwork visible until playback starts and as a fallback. */}
@@ -36,7 +36,6 @@ export default function Hero() {
           loop
           playsInline
           preload="auto"
-          poster="/brand/hero-bronze.jpg"
           disablePictureInPicture
           aria-hidden="true"
           onPlaying={() => setVideoPlaying(true)}
