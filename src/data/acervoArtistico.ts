@@ -70,7 +70,6 @@ export const galleryCategories: { key:ArchiveCategory; title:string; description
   {key:'bailarina',title:'Bailarina Prateada',description:'Diferentes poses e composições da mesma personagem'},
   {key:'classicas-evento',title:'Dionísio e Hera — Esculturas Vivas',description:'Quatro fotografias reais dos personagens da mitologia grega: Dionísio e Hera, esposa de Zeus'},
   {key:'sete-pecados',title:'Os Sete Pecados Capitais — Performance Alegórica',description:'Personagens de inspiração greco-romana em uma experiência artística temática'},
-  {key:'esculturas',title:'Esculturas Vivas',description:'Personagens esculturais, pedra, ouro e composições clássicas'},
   {key:'quadros-vivos',title:'Quadros Vivos',description:'Composições cênicas e referências às artes visuais'},
   {key:'corporativos',title:'Recepções e Palco',description:'Performances e presenças artísticas em eventos'},
   {key:'culturais',title:'Arte em Espaços Culturais',description:'Elenco, personagens e intervenções em ambientes abertos'},
