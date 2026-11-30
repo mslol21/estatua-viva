@@ -27,7 +27,7 @@ export default function ArtworkFrame({
         className="relative mx-auto aspect-[3/4] w-full max-w-full overflow-hidden bg-[#071318]"
         style={maxHeight ? { maxWidth: maxHeight * 0.75 } : undefined}
       >
-        <div className="absolute inset-x-[10%] inset-y-[9%] overflow-hidden bg-[#071318]">
+        <div className="absolute inset-[5%] overflow-hidden bg-[#071318]">
           <Image
             src={src}
             alt={alt}
@@ -37,15 +37,16 @@ export default function ArtworkFrame({
             className="object-contain object-center"
           />
         </div>
-        <Image
-          src="/brand/ev-moldura.webp"
-          alt=""
-          aria-hidden="true"
-          fill
-          unoptimized
-          sizes={sizes}
-          className="pointer-events-none absolute inset-0 z-10 object-fill"
-        />
+        <div className="pointer-events-none absolute -inset-[9%] z-10" aria-hidden="true">
+          <Image
+            src="/brand/ev-moldura.webp"
+            alt=""
+            fill
+            unoptimized
+            sizes={sizes}
+            className="object-fill"
+          />
+        </div>
       </div>
       {label && (
         <figcaption className="mt-3 text-center font-serif text-base leading-snug text-[#ebd5aa]">
