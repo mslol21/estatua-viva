@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     description: 'Contrate estátuas vivas e personagens vivos para casamentos, feiras e eventos corporativos em São Paulo e todo o Brasil com a Estátua Viva Produções.',
     url: `${SITE_URL}/`,
     type: 'website',
-    images: [{ url: `${SITE_URL}/brand/logo-oficial.webp?v=20261130`, type: 'image/webp', alt: 'Logomarca EV — Estátua Viva Produções' }],
+    images: [{ url: `${SITE_URL}/brand/ev-social.webp?v=20261130`, type: 'image/webp', width: 1536, height: 1536, alt: 'EV Estátua Viva Produções — logomarca dourada sobre fundo azul escuro' }],
   },
-  twitter: { card: 'summary_large_image', images: [`${SITE_URL}/brand/logo-oficial.webp?v=20261130`] },
+  twitter: { card: 'summary_large_image', images: [`${SITE_URL}/brand/ev-social.webp?v=20261130`] },
 };
 
 export default function Home() {
