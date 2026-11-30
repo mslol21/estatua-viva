@@ -50,13 +50,13 @@ const baseMetadata: Metadata = {
     siteName: 'Estátua Viva Produções',
     locale: 'pt_BR',
     type: 'website',
-    images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, type: 'image/png', alt: 'Performance de estátua viva em dourado — Estátua Viva Produções' }],
+    images: [{ url: `${SITE_URL}/brand/logo-oficial.webp?v=20261130`, type: 'image/webp', alt: 'Logomarca oficial EV — Estátua Viva Produções' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Estátua Viva Produções — Você imagina. A gente dá vida.',
     description: 'Estátuas vivas e personagens para festas e eventos em todo o Brasil.',
-    images: [`${SITE_URL}/og-image.png`],
+    images: [`${SITE_URL}/brand/logo-oficial.webp?v=20261130`],
   }
 };
 
