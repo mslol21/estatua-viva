@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import ArtworkFrame from '@/components/ArtworkFrame';
 import { ArrowUpRight } from 'lucide-react';
+import { getAvailableArchivePhotos } from '@/data/acervoArtistico';
 
 const obras = [
   { src: '/images/acervo-2026/bailarina-prateada-espelhos-em-pe.webp', title: 'Bailarina Prateada', detail: 'Performance escultural diante de espelhos — pose em pé' },
@@ -10,6 +11,7 @@ const obras = [
 ];
 
 export default function GaleriaObrasVivas() {
+  const setePecados = getAvailableArchivePhotos('sete-pecados');
   return (
     <section id="galeria-obras-vivas" aria-labelledby="galeria-obras-vivas-titulo" className="border-y border-champagne-gold/20 bg-[#071318] py-16 sm:py-24">
       <div className="site-container">
@@ -36,6 +38,26 @@ export default function GaleriaObrasVivas() {
             </article>
           ))}
         </div>
+        {setePecados.length > 0 && (
+          <div className="mt-14 sm:mt-20" aria-labelledby="galeria-sete-pecados-titulo">
+            <p className="eyebrow">Performance artística temática</p>
+            <h3 id="galeria-sete-pecados-titulo" className="mt-3 font-serif text-2xl text-[#ebd5aa] sm:text-4xl">
+              Os Sete Pecados Capitais
+            </h3>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-warm sm:text-base">
+              Uma composição cênica de personagens alegóricos com figurinos de inspiração greco-romana, iluminação dramática e presença escultural.
+            </p>
+            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+              {setePecados.map((obra) => (
+                <article key={obra.src} className="flex min-w-0 flex-col rounded-xl bg-[#0b1b20] p-3 sm:p-4">
+                  <ArtworkFrame src={obra.src} alt={obra.alt} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 24vw" />
+                  <h4 className="mt-3 text-center font-serif text-base text-[#ebd5aa]">{obra.title}</h4>
+                  <p className="mt-1 line-clamp-2 shrink-0 text-center text-[clamp(0.64rem,0.9vw,0.75rem)] leading-snug text-stone-warm">{obra.caption}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
         <p className="mt-8 text-xs text-stone-warm">Imagens do acervo fornecido pela produção. Personagens, figurinos e apresentações sujeitos à disponibilidade e à avaliação técnica de cada evento.</p>
       </div>
     </section>
