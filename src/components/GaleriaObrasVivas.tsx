@@ -47,10 +47,10 @@ export default function GaleriaObrasVivas() {
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-warm sm:text-base">
               Uma composição cênica de personagens alegóricos com figurinos de inspiração greco-romana, iluminação dramática e presença escultural.
             </p>
-            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+            <div className="mt-8 grid grid-flow-col auto-cols-[minmax(235px,78vw)] gap-3 overflow-x-auto overscroll-x-contain pb-4 snap-x snap-mandatory sm:auto-cols-[minmax(245px,42vw)] sm:gap-4 lg:grid-flow-row lg:grid-cols-5 lg:auto-cols-auto lg:gap-4 lg:overflow-visible lg:pb-0 lg:snap-none" aria-label="Cinco obras dos Sete Pecados Capitais em uma fileira">
               {setePecados.map((obra) => (
-                <article key={obra.src} className="flex min-w-0 flex-col rounded-xl bg-[#0b1b20] p-3 sm:p-4">
-                  <ArtworkFrame src={obra.src} alt={obra.alt} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 24vw" />
+                <article key={obra.src} className="flex min-w-0 snap-start flex-col rounded-xl bg-[#0b1b20] p-3 sm:p-3">
+                  <ArtworkFrame src={obra.src} alt={obra.alt} sizes="(max-width: 639px) 78vw, (max-width: 1023px) 42vw, 19vw" />
                   <h4 className="mt-3 text-center font-serif text-base text-[#ebd5aa]">{obra.title}</h4>
                   <p className="mt-1 line-clamp-2 shrink-0 text-center text-[clamp(0.64rem,0.9vw,0.75rem)] leading-snug text-stone-warm">{obra.caption}</p>
                 </article>
