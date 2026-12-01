@@ -4,16 +4,16 @@ import { SITE_URL } from '@/lib/site-config';
 
 const data: InstitutionalPageData = {
   "slug": "eventos-culturais",
-  "eyebrow": "Cultura, arte de rua e programação cultural",
-  "title": "Arte viva para",
-  "emphasis": "encontros culturais.",
-  "intro": "Estátuas vivas, personagens e performances esculturais para festivais, feiras, programações artísticas e celebrações abertas ao público. Uma linguagem visual que aproxima pessoas da arte.",
-  "photo": "/images/estatuas-vivas/estatua-viva-colheita-terracota.webp",
-  "photoAlt": "Estátua viva com caracterização terracota do acervo artístico da empresa",
-  "photoCaption": "Fotografia do acervo real. Propostas para eventos culturais são desenvolvidas conforme o projeto.",
-  "audience": "Produtores culturais, festivais e instituições",
-  "cardTitle": "Intervenções para programações culturais",
-  "cardIntro": "Formatos a serem personalizados conforme o espaço, o tema e o público do evento.",
+  "eyebrow": "Projetos de coautoria cultural e espaços da cultura brasileira",
+  "title": "Arte viva em",
+  "emphasis": "espaços culturais.",
+  "intro": "Criamos, elaboramos e produzimos projetos de coautoria cultural, levando estátuas vivas e personagens a museus, exposições, espaços da cultura brasileira e programações públicas. Cada intervenção dialoga com o patrimônio, a curadoria e a experiência do visitante.",
+  "photo": "/images/acervo-2026/trio-esculturas-externo.webp",
+  "photoAlt": "Elenco de estátuas vivas em caracterização escultural diante da arquitetura da Casa Museu Ema Klabin",
+  "photoCaption": "Registro do projeto cultural Casa Museu Ema Klabin. Fotografias reais do acervo da produção.",
+  "audience": "Museus, centros culturais, curadores, produtores e secretarias de cultura",
+  "cardTitle": "Projetos culturais, museus e experiências artísticas",
+  "cardIntro": "Da concepção artística à apresentação: coautoria, desenvolvimento de personagens e integração das performances à identidade de cada espaço cultural.",
   "services": [
     {
       "title": "Festivais e mostras de arte",
@@ -28,16 +28,16 @@ const data: InstitutionalPageData = {
       "description": "Possibilidades de figurinos e criações inspiradas em períodos e temas culturais, mediante pesquisa e alinhamento de roteiro."
     },
     {
-      "title": "Programação de centros culturais",
-      "description": "Intervenções para aberturas, recepções e ações de valorização da cultura."
+      "title": "Projetos de coautoria em espaços culturais",
+      "description": "Criação, elaboração e produção artística em parceria com museus, centros culturais e espaços dedicados à cultura brasileira."
     },
     {
       "title": "Arte e participação do público",
       "description": "Pontos de encontro com personagens, observação artística e registros fotográficos quando autorizados."
     },
     {
-      "title": "Parcerias com produtores",
-      "description": "Elaboração de proposta artística e necessidades técnicas para integração a projetos existentes."
+      "title": "Criação e produção cultural em parceria",
+      "description": "Desenvolvimento conjunto de projetos, com pesquisa de linguagem, caracterização, curadoria e planejamento técnico da intervenção."
     }
   ],
   "approachTitle": "Uma apresentação alinhada ao projeto cultural",
@@ -79,11 +79,11 @@ const data: InstitutionalPageData = {
 
 export const metadata: Metadata = {
   title: "Estátuas Vivas para Eventos Culturais | Estátua Viva Produções",
-  description: "Performances artísticas para festivais, feiras culturais, programação municipal e ações de arte em espaços públicos. Conheça possibilidades para São Paulo e região.",
+  description: "Projetos de coautoria cultural e estátuas vivas para museus, exposições e espaços da cultura brasileira. Conheça o acervo e possibilidades de produção artística.",
   alternates: { canonical: `${SITE_URL}/eventos-culturais` },
   openGraph: {
     title: "Estátuas Vivas para Eventos Culturais | Estátua Viva Produções",
-    description: "Performances artísticas para festivais, feiras culturais, programação municipal e ações de arte em espaços públicos. Conheça possibilidades para São Paulo e região.",
+    description: "Projetos de coautoria cultural e estátuas vivas para museus, exposições e espaços da cultura brasileira. Conheça o acervo e possibilidades de produção artística.",
     url: `${SITE_URL}/eventos-culturais`,
     type: 'website',
     images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630 }],
