@@ -72,7 +72,7 @@ const existingFallback: ArchivePhoto[] = [
 
 export const galleryCategories: { key:ArchiveCategory; title:string; description:string }[] = [
   {key:'bailarina',title:'Bailarina Prateada',description:'Diferentes poses e composições da mesma personagem'},
-  {key:'classicas-evento',title:'Dionísio e Hera — Esculturas Vivas',description:'Quatro fotografias reais dos personagens da mitologia grega: Dionísio e Hera, esposa de Zeus'},
+  {key:'classicas-evento',title:'Dionísio e Hera — Esculturas Vivas',description:'Fotografias reais de Dionísio e Hera, com novas perspectivas da composição escultural em pedra'},
   {key:'sete-pecados',title:'Os Sete Pecados Capitais — Performance Alegórica',description:'Personagens de inspiração greco-romana em uma experiência artística temática'},
   {key:'quadros-vivos',title:'Quadros Vivos',description:'Composições cênicas e referências às artes visuais'},
   {key:'corporativos',title:'Recepções e Palco',description:'Performances e presenças artísticas em eventos'},
