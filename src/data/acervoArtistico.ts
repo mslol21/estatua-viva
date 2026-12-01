@@ -72,10 +72,37 @@ export const galleryCategories: { key:ArchiveCategory; title:string; description
   {key:'sete-pecados',title:'Os Sete Pecados Capitais — Performance Alegórica',description:'Personagens de inspiração greco-romana em uma experiência artística temática'},
   {key:'quadros-vivos',title:'Quadros Vivos',description:'Composições cênicas e referências às artes visuais'},
   {key:'corporativos',title:'Recepções e Palco',description:'Performances e presenças artísticas em eventos'},
-  {key:'culturais',title:'Arte em Espaços Culturais',description:'Elenco, personagens e intervenções em ambientes abertos'},
+  {key:'culturais',title:'Projetos de Coautoria Cultural',description:'Projetos desenvolvidos para espaços da cultura brasileira, exposições e patrimônio histórico, com criação e produção artística'},
   {key:'personagens',title:'Personagens Temáticos',description:'Caracterizações especiais para projetos e eventos'},
   {key:'bastidores',title:'Processo Criativo',description:'Ensaios, maquiagem e preparação do elenco'},
 ];
+
+export const culturalProjects = [
+  {
+    title: 'Casa Museu Ema Klabin',
+    description: 'Projeto cultural com criação, elaboração e produção geral. Registros do elenco de estátuas vivas no espaço museológico.',
+    photos: [
+      item('trio-esculturas-externo', 'Elenco escultural e arquitetura do museu', 'culturais', 'Artistas caracterizados com a arquitetura do espaço ao fundo', 'editorial'),
+      item('elenco-estatuas-grupo-externo', 'Composição de estátuas vivas', 'culturais', 'Elenco escultural em composição coletiva nos jardins', 'editorial'),
+    ],
+  },
+  {
+    title: 'Monet Le Rêve — Alphaville, Barueri',
+    description: 'Intervenção artística na exposição Monet Le Rêve, com personagem de época e composições inspiradas na pintura impressionista.',
+    photos: [
+      item('quadro-vivo-monet-moldura-original', 'Personagem diante da obra', 'culturais', 'Interação entre personagem e pintura na exposição', 'editorial'),
+      item('quadro-vivo-monet-fonte-original', 'Personagem em cenário imersivo', 'culturais', 'Personagem com sombrinha no espaço expositivo', 'editorial'),
+    ],
+  },
+  {
+    title: 'Museu do Ipiranga — Personagens do Século XIX',
+    description: 'Personagens de época em diálogo com a arquitetura e a memória histórica brasileira.',
+    photos: [
+      item('personagens-epoca-casal-museu', 'Personagens diante do Museu do Ipiranga', 'culturais', 'Casal caracterizado com a fachada histórica ao fundo', 'editorial'),
+      item('personagens-epoca-casal-jardim', 'Personagens de época nos jardins', 'culturais', 'Casal com figurinos históricos em ambiente externo', 'editorial'),
+    ],
+  },
+] satisfies { title: string; description: string; photos: ArchivePhoto[] }[];
 
 export function getAvailableArchivePhotos(category: ArchiveCategory): ArchivePhoto[] {
   const uploaded = newArchivePhotos.filter(p => p.category === category && fs.existsSync(path.join(process.cwd(), 'public', p.src.slice(1))));
