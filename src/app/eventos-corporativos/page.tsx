@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import LeadCaptureForm from '@/components/marketing/LeadCaptureForm';
 import WhatsAppCTA from '@/components/marketing/WhatsAppCTA';
 import CampaignStickyCTA from '@/components/marketing/CampaignStickyCTA';
@@ -244,25 +244,16 @@ export default function EventosCorporativosPage() {
             </div>
 
             {/* Imagem Real do Hero */}
-            <figure className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[2rem] border border-champagne-gold/35 bg-[#0a1e24] shadow-[0_0_45px_rgba(223,189,124,0.25)] sm:max-w-[440px]">
-              {/* Respeita a proporção original para não cortar cabeça, mãos nem pés no celular. */}
-              <div className="w-full bg-[#0a1e24]">
-                <Image
-                  src="/images/estatuas-vivas/estatua-viva-hermes-prata.webp"
-                  alt="Performance de estátua viva prateada Hermes para eventos corporativos e feiras"
-                  width={768}
-                  height={1152}
-                  priority
-                  sizes="(max-width: 639px) min(100vw - 32px, 360px), 440px"
-                  className="block h-auto w-full object-contain"
-                />
-              </div>
-              <figcaption className="border-t border-champagne-gold/20 bg-[#071318] px-4 py-5 text-center">
-                <span className="text-xs font-mono uppercase tracking-[0.2em] leading-relaxed text-[#ffe6a3]">
-                  Prata Industrial · Destaque Corporativo
-                </span>
-              </figcaption>
-            </figure>
+            <div className="mx-auto w-full max-w-[440px]">
+              <ArtworkFrame
+                src="/images/estatuas-vivas/estatua-viva-hermes-prata.webp"
+                alt="Performance de estátua viva prateada Hermes para eventos corporativos e feiras"
+                priority
+                maxHeight={550}
+                objectPosition="center 15%"
+                label="Prata Industrial · Destaque Corporativo"
+              />
+            </div>
           </div>
         </section>
 
@@ -344,14 +335,8 @@ export default function EventosCorporativosPage() {
                   key={sol.title}
                   className="neon-gold-card group rounded-2xl overflow-hidden border border-champagne-gold/25 bg-[#071318]/80 flex flex-col justify-between"
                 >
-                  <div className="relative aspect-[4/5] sm:aspect-[5/4] w-full overflow-hidden bg-[#071318]">
-                    <Image
-                      src={sol.img}
-                      alt={sol.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-contain object-center"
-                    />
+                  <div className="p-3 pb-0">
+                    <ArtworkFrame src={sol.img} alt={sol.title} objectPosition="center 20%" />
                   </div>
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>

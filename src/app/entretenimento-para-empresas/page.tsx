@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import { SITE_URL } from '@/lib/site-config';
 
 const pageUrl = `${SITE_URL}/entretenimento-para-empresas`;
@@ -69,7 +69,9 @@ export default function EntretenimentoEmpresasPage() {
           <h2 className="font-serif text-3xl sm:text-5xl mt-3 mb-8">Atrações para sua festa ou evento corporativo</h2>
           <div className="grid gap-6 md:grid-cols-3">
             {services.map(s => <article key={s.title} className="overflow-hidden rounded-2xl border border-champagne-gold/20 bg-charcoal/50">
-              <Image src={s.image} alt={s.title + ' — Estátua Viva Produções'} width={640} height={480} className="aspect-[4/3] w-full object-cover" />
+              <div className="p-3 pb-0">
+                <ArtworkFrame src={s.image} alt={s.title + ' — Estátua Viva Produções'} objectPosition="center 20%" />
+              </div>
               <div className="p-6"><h3 className="font-serif text-2xl">{s.title}</h3><p className="mt-3 text-stone-warm leading-relaxed">{s.description}</p></div>
             </article>)}
           </div>
@@ -85,8 +87,8 @@ export default function EntretenimentoEmpresasPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {entertainmentGallery.map(item => (
               <article key={item.image} className="flex flex-col overflow-hidden rounded-2xl border border-champagne-gold/25 bg-charcoal/50">
-                <div className="relative aspect-[4/5] w-full bg-[#071318]">
-                  <Image src={item.image} alt={item.title + ' em apresentação da Estátua Viva Produções'} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="object-contain object-center" />
+                <div className="p-3 pb-0">
+                  <ArtworkFrame src={item.image} alt={item.title + ' em apresentação da Estátua Viva Produções'} objectPosition="center 20%" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-xs uppercase tracking-[0.15em] text-champagne-gold">{item.category}</p>

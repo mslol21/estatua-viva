@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import { SITE_URL } from '@/lib/site-config';
 import { ArrowUpRight, Clapperboard, Palette, Sparkles, Users } from 'lucide-react';
 
@@ -93,9 +94,15 @@ export default function EquipePage() {
               <p className="mt-6 max-w-xl text-base leading-8 text-stone-warm">Por trás de cada personagem existe um trabalho de criação, caracterização, interpretação e produção. Conheça a direção artística e o universo de profissionais que tornam cada apresentação possível.</p>
               <a href="/#briefing" className="button-gold mt-8 inline-flex">Planejar meu evento <ArrowUpRight size={17} aria-hidden="true" /></a>
             </div>
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[2rem] border border-champagne-gold/30 bg-[#10262b]">
-              <Image src="/brand/hero-bronze.jpg" alt="Caracterização artística em bronze da Estátua Viva Produções" fill sizes="(max-width: 1023px) 90vw, 440px" className="object-cover" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061317] via-[#061317]/60 to-transparent px-7 pb-8 pt-24"><span className="text-xs uppercase tracking-[0.18em] text-champagne-gold">Arte em cada detalhe</span></div>
+            <div className="mx-auto w-full max-w-[440px]">
+              <ArtworkFrame
+                src="/brand/hero-bronze.jpg"
+                alt="Caracterização artística em bronze da Estátua Viva Produções"
+                priority
+                maxHeight={550}
+                objectPosition="center 15%"
+                label="Arte em cada detalhe"
+              />
             </div>
           </div>
         </section>

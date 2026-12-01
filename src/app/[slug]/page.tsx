@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { SITE_URL } from '@/lib/site-config';
 import TrackedWhatsAppLink from '@/components/TrackedWhatsAppLink';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import { notFound } from 'next/navigation';
 import {
   Sparkles,
@@ -713,19 +713,12 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             {item.gallery.map((img, idx) => (
               <figure
                 key={idx}
-                className="neon-gold-card group rounded-2xl overflow-hidden border border-champagne-gold/25 bg-charcoal/60 relative flex flex-col"
+                className="neon-gold-card group rounded-2xl overflow-hidden border border-champagne-gold/25 bg-charcoal/60 relative flex flex-col justify-between"
               >
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#071318]">
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
+                <div className="p-3 pb-0">
+                  <ArtworkFrame src={img.src} alt={img.alt} objectPosition="center 20%" />
                 </div>
-                <figcaption className="p-4 text-xs font-mono text-[#ffe6a3] bg-[#071318]/90 border-t border-champagne-gold/15">
+                <figcaption className="p-4 text-center text-xs font-mono text-[#ffe6a3]">
                   {img.caption}
                 </figcaption>
               </figure>

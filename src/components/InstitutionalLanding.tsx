@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, FileText, MessageCircle } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import AcervoArtisticoGallery from '@/components/AcervoArtisticoGallery';
 import WhatsAppCTA from '@/components/marketing/WhatsAppCTA';
 import { SITE_URL } from '@/lib/site-config';
@@ -58,12 +58,10 @@ export default function InstitutionalLanding({ data }: { data: InstitutionalPage
               </div>
               <p className="mt-7 text-xs text-stone-warm">Projetos personalizados mediante avaliação do briefing, local, data e disponibilidade do elenco.</p>
             </div>
-            <figure className="overflow-hidden rounded-[2rem] border border-champagne-gold/30 bg-[#0a1e24] shadow-[0_0_40px_rgba(223,189,124,0.18)]">
-              <div className="relative aspect-[4/5]">
-                <Image src={data.photo} alt={data.photoAlt} fill priority sizes="(max-width:1023px) 92vw, 44vw" className="object-contain object-center"/>
-              </div>
-              <figcaption className="border-t border-champagne-gold/20 p-4 text-center text-xs text-stone-warm">{data.photoCaption}</figcaption>
-            </figure>
+            <div className="mx-auto w-full max-w-[440px]">
+              <ArtworkFrame src={data.photo} alt={data.photoAlt} priority maxHeight={550} objectPosition="center 20%" />
+              <p className="mt-3 text-center text-xs text-stone-warm">{data.photoCaption}</p>
+            </div>
           </div>
         </section>
         <section id="solucoes" className="site-container py-16 sm:py-24">

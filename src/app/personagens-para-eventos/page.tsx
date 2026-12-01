@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ArtworkFrame from '@/components/ArtworkFrame';
 import LeadCaptureForm from '@/components/marketing/LeadCaptureForm';
 import WhatsAppCTA from '@/components/marketing/WhatsAppCTA';
 import CampaignStickyCTA from '@/components/marketing/CampaignStickyCTA';
@@ -226,15 +226,8 @@ export default function PersonagensParaEventosPage() {
                 key={char.name}
                 className="neon-gold-card group rounded-2xl overflow-hidden border border-champagne-gold/25 bg-[#071318]/90 flex flex-col justify-between"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
-                  <Image
-                    src={char.img}
-                    alt={char.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071318] via-transparent to-transparent opacity-80" />
+                <div className="p-3 pb-0">
+                  <ArtworkFrame src={char.img} alt={char.name} objectPosition="center 20%" />
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
