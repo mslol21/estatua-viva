@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import ArtworkFrame from '@/components/ArtworkFrame';
-import { getAvailableArchivePhotos, galleryCategories, type ArchiveCategory } from '@/data/acervoArtistico';
+import { getAvailableArchivePhotos, galleryCategories, culturalProjects, type ArchiveCategory } from '@/data/acervoArtistico';
 
 type Props = { categories?: ArchiveCategory[]; compact?: boolean; showLink?: boolean };
 
@@ -26,6 +26,29 @@ export default function AcervoArtisticoGallery({ categories, compact=false, show
               <div key={group.key}>
                 <h3 className="font-serif text-2xl sm:text-3xl text-alabaster">{group.title}</h3>
                 <p className="mt-2 mb-6 text-sm text-stone-warm">{group.description}</p>
+                {group.key === 'culturais' ? (
+                  <div className="space-y-10">
+                    {culturalProjects.map(project => (
+                      <div key={project.title} className="rounded-2xl border border-champagne-gold/20 bg-[#0b1b20]/50 p-4 sm:p-6">
+                        <h4 className="font-serif text-xl text-champagne-gold sm:text-2xl">{project.title}</h4>
+                        <p className="mt-2 mb-5 max-w-3xl text-sm leading-relaxed text-stone-warm">{project.description}</p>
+                        <div className="grid gap-4 sm:grid-cols-2">
+                          {project.photos.map(photo => (
+                            <figure key={photo.src} className="flex min-w-0 flex-col rounded-xl bg-[#0b1b20] p-3 sm:p-4">
+                              <div className="mx-auto w-full max-w-[360px]">
+                                <ArtworkFrame src={photo.src} alt={photo.alt} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, 30vw" />
+                              </div>
+                              <figcaption className="pt-3 text-center">
+                                <p className="font-serif text-base text-alabaster">{photo.title}</p>
+                                <p className="mt-1 text-xs text-stone-warm">{photo.caption}</p>
+                              </figcaption>
+                            </figure>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
                   {photos.map(photo => (
                     <article key={photo.src} className="flex min-w-0 flex-col rounded-xl bg-[#0b1b20] p-3 sm:p-4">
@@ -37,6 +60,7 @@ export default function AcervoArtisticoGallery({ categories, compact=false, show
                     </article>
                   ))}
                 </div>
+                )}
               </div>
             );
           })}
