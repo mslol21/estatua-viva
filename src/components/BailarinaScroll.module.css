@@ -68,17 +68,32 @@
 .stage:not([data-visible=true]) { visibility: hidden; }
 .stage span + span, .chapter[data-chapter=stage] .stage span:first-child { display: none; }
 .chapter[data-chapter=stage] .stage span + span { display: inline; }
-.reel { position: absolute; inset: 0; background-size: 1000% 800%; background-repeat: no-repeat; }
+.reel { position: absolute; inset: 0; background-size: 400% 400%; background-repeat: no-repeat; }
 .reel:not([data-visible=true]) { visibility: hidden; }
 .frame video { position: relative; }
-.poster { position: absolute; inset: 0; background: url('/videos/bailarina-prateada-rolagem.webp') center / contain no-repeat; }
+.poster { position: absolute; inset: 0; background: url('/videos/bailarina-hd/capa.webp') center / contain no-repeat; }
 
-@media (min-width: 980px) and (min-height: 760px) {
-  .chapter[data-enhanced=true]::after { content: ''; display: block; height: clamp(360px, 66svh, 620px); }
-  .chapter[data-enhanced=true] .scene { position: sticky; top: 84px; }
-  .figure { width: min(100%, 340px, calc((100svh - 252px) * .5625)); }
+.chapter[data-enhanced=true]::after {
+  content: '';
+  display: block;
+  height: clamp(580px, 94svh, 1080px);
 }
+.chapter[data-enhanced=true] .scene { position: sticky; top: var(--stage-top); }
+.chapter[data-enhanced=true] .figure { width: min(100%, 420px, var(--stage-width)); }
+
 @media (max-width: 700px) {
-  .scene { grid-template-columns: minmax(0, 1fr); }
+  .scene {
+    --stage-stacked: 1;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 10px;
+  }
   .figure { width: min(100%, 44svh, 340px); }
+  .copy h3 { font-size: clamp(1.45rem, 6vw, 2.25rem); }
+  .copy .description { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .copy .hint { margin-top: 4px; }
+  .actions { gap: 5px 12px; margin-top: 4px; font-size: .8rem; }
+  .actions button { padding-inline: 8px; }
+  .figure figcaption { padding-block: 5px; }
+  .chapter[data-enhanced=true]::after { height: clamp(530px, 92svh, 820px); }
 }
