@@ -1,8 +1,8 @@
 .chapter {
   margin-top: clamp(24px, 5vw, 64px);
-  border: 1px solid #a28a5960;
-  border-radius: 1.2rem;
-  background: radial-gradient(ellipse at 78% 38%, #20333b, #09191f 63%);
+  border-top: 1px solid #a28a5960;
+  border-bottom: 1px solid #a28a5960;
+  background: #09191f;
 }
 
 .scene {
@@ -55,14 +55,16 @@
 }
 
 .actions a,.actions button { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
-.actions a,.error a { text-decoration: underline; text-underline-offset: .24em; }
+.actions a { text-decoration: underline; text-underline-offset: .24em; }
 .actions button { padding-inline: 12px; border: 1px solid #a28a59; border-radius: 6px; }
 .actions :focus-visible { outline: 2px solid #ebd5aa; outline-offset: 4px; }
 
+.track:not([data-active=true]) { visibility: hidden; }
 .track { height: 4px; background: #ffffff26; }
 .track span { display: block; height: 100%; background: #ebd5aa; transform: scaleX(0); transform-origin: left; }
 
-.error { position: absolute; inset: auto 0 0; padding: 12px; background: #081316; color: #f5e9d4; }
+.frame video[hidden] { display: none; }
+.poster { position: absolute; inset: 0; background: url('/videos/bailarina-prateada-rolagem.webp') center / contain no-repeat; }
 
 @media (min-width: 980px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
   .chapter[data-enhanced=true]::after { content: ''; display: block; height: clamp(240px, 46svh, 420px); }

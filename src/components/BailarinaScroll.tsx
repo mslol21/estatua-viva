@@ -8,7 +8,7 @@ const POSTER = '/videos/bailarina-prateada-rolagem.webp';
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 export default function BailarinaScroll() {
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -95,23 +95,22 @@ export default function BailarinaScroll() {
   }, [following]);
 
   return (
-    <div ref={sectionRef} className={styles.chapter} data-enhanced={available && !failed ? 'true' : undefined} aria-labelledby="bailarina-piloto-titulo">
+    <section ref={sectionRef} className={styles.chapter} data-enhanced={available && !failed ? 'true' : undefined} aria-labelledby="bailarina-piloto-titulo">
       <div ref={sceneRef} className={styles.scene}>
         <div className={styles.copy}>
-          <p className="eyebrow">01 / Acervo em movimento</p>
-          <h3 id="bailarina-piloto-titulo" className="mt-3 font-serif text-4xl leading-tight text-[#f5e9d4] sm:text-5xl">
-            Bailarina <em className="text-champagne-gold">Prateada</em>
+          <h3 id="bailarina-piloto-titulo" className="font-serif text-4xl leading-tight text-[#f5e9d4] sm:text-5xl">
+            Bailarina Prateada
           </h3>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-warm sm:text-base">
-            Da caracterização à performance. Um registro do acervo mostra como a artista se transforma em obra viva.
+            Primeiro, a caracterização prateada. Depois, a artista dá vida à estátua em cena. Veja a transformação neste registro do acervo.
           </p>
-          <p className="mt-5 text-xs text-stone-warm">
-            {following ? 'Role para avançar ou voltar no vídeo.' : 'Use os controles do vídeo ou veja as fotografias do acervo.'}
+          <p className="mt-5 text-xs text-stone-warm" aria-live="polite">
+            {failed ? 'O vídeo não carregou. As fotos continuam disponíveis.' : following ? 'Role para avançar ou voltar no vídeo.' : 'Use os controles do vídeo ou veja as fotos do acervo.'}
           </p>
           <div className={styles.actions}>
             {available && !failed && (
               <button type="button" aria-controls="bailarina-filme" onClick={() => setManual((value) => !value)}>
-                {following ? 'Usar player' : 'Voltar ao modo rolagem'}
+                {following ? 'Usar controles do vídeo' : 'Voltar ao modo rolagem'}
               </button>
             )}
             <a href="#bailarina-fotos">Ver as quatro fotos <span aria-hidden="true">↓</span></a>
@@ -130,15 +129,16 @@ export default function BailarinaScroll() {
               playsInline
               muted
               controls={!following && !failed}
+              hidden={failed}
               aria-label="Bailarina Prateada: da caracterização à performance"
               onError={() => setFailed(true)}
             />
-            {failed && <p className={styles.error}>O vídeo não carregou. <a href="#bailarina-fotos">Veja as fotos do acervo.</a></p>}
+            {failed && <div className={styles.poster} aria-hidden="true" />}
           </div>
-          {following && <div className={styles.track} aria-hidden="true"><span ref={trackRef} /></div>}
+          <div className={styles.track} data-active={following ? 'true' : undefined} aria-hidden="true"><span ref={trackRef} /></div>
           <figcaption>Registro do acervo · 13 segundos</figcaption>
         </figure>
       </div>
-    </div>
+    </section>
   );
 }
