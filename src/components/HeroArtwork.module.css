@@ -1,0 +1,31 @@
+.artwork,.video,.shade { position: absolute; inset: 0; pointer-events: none; }
+
+.artwork { inset-inline-start: 24%; z-index: 0; overflow: hidden; }
+.artwork .image {
+  object-fit: cover;
+  object-position: 57% 34%;
+  transform: translateY(var(--hero-rise, 0)) scale(var(--hero-zoom, 1.03));
+  transform-origin: 59% 38%;
+}
+.artwork::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #061217, #06121700 44%);
+}
+.video { width: 100%; height: 100%; z-index: 1; object-fit: cover; object-position: 55% 45%; visibility: hidden; }
+.video[data-playing=true] { visibility: visible; }
+.shade {
+  z-index: 2;
+  background: linear-gradient(90deg, #061217 8%, #061217df 30%, #06121722 68%, #06121707),
+    linear-gradient(0deg, #061217e0, #06121700 36%);
+}
+@media (max-width: 1023px) {
+  .artwork { inset-inline-start: 0; inset-block-end: 9%; }
+  .artwork .image { object-position: 58% 26%; transform-origin: 58% 27%; }
+  .artwork::after { background: linear-gradient(0deg, #061217, #06121700 60%); }
+  .shade { background: linear-gradient(180deg, #06121747, #06121773 36%, #061217dd 80%, #061217); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork .image { transform: none; }
+}

@@ -61,13 +61,20 @@
 
 .track:not([data-active=true]) { visibility: hidden; }
 .track { height: 4px; background: #ffffff26; }
-.track span { display: block; height: 100%; background: #ebd5aa; transform: scaleX(0); transform-origin: left; }
+.track span { display: block; height: 100%; background: #ebd5aa; transform: scaleX(var(--bailarina-progress, 0)); transform-origin: left; }
 
 .frame video[hidden] { display: none; }
+.stage { display: block; font-family: inherit; color: #f5e9d4; font-size: .8rem; min-height: 1.25rem; }
+.stage:not([data-visible=true]) { visibility: hidden; }
+.stage span + span, .chapter[data-chapter=stage] .stage span:first-child { display: none; }
+.chapter[data-chapter=stage] .stage span + span { display: inline; }
+.reel { position: absolute; inset: 0; background-size: 1000% 800%; background-repeat: no-repeat; }
+.reel:not([data-visible=true]) { visibility: hidden; }
+.frame video { position: relative; }
 .poster { position: absolute; inset: 0; background: url('/videos/bailarina-prateada-rolagem.webp') center / contain no-repeat; }
 
-@media (min-width: 980px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-  .chapter[data-enhanced=true]::after { content: ''; display: block; height: clamp(240px, 46svh, 420px); }
+@media (min-width: 980px) and (min-height: 760px) {
+  .chapter[data-enhanced=true]::after { content: ''; display: block; height: clamp(360px, 66svh, 620px); }
   .chapter[data-enhanced=true] .scene { position: sticky; top: 84px; }
   .figure { width: min(100%, 340px, calc((100svh - 252px) * .5625)); }
 }
