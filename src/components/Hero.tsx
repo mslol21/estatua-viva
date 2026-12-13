@@ -31,9 +31,9 @@ export default function Hero() {
     const hero = heroRef.current;
     const video = videoRef.current;
     if (!cinema || !hero || !video) return;
-    const header = document.querySelector<HTMLElement>('header.site-header');
     let frame = 0;
-    let target = 0;
+    let pinTop = 0;
+    let distance = 1;
     let requested = video.preload !== 'none';
     const enabled = allowsMotion && !manual && !videoError;
 
@@ -46,17 +46,16 @@ export default function Hero() {
         return;
       }
       if (!enabled) return;
-      const start = cinema.getBoundingClientRect().top + window.scrollY;
-      const pinned = cinema.dataset.pin === 'true';
-      const inset = header?.offsetHeight ?? 0;
-      const distance = pinned ? cinema.clientHeight - hero.offsetHeight : Math.min(view * .78, hero.offsetHeight * .73);
-      const progress = Math.min(1, Math.max(0, (window.scrollY - Math.max(0, start - inset) - 15) / Math.max(1, distance - 15)));
+      // Before sticking, let oversized copy scroll into view normally.
+      // The runway ends exactly where CSS releases the sticky scene.
+      const start = cinema.getBoundingClientRect().top - pinTop;
+      const progress = Math.min(1, Math.max(0, -start / distance));
       hero.style.setProperty('--hero-progress', String(progress));
       hero.style.setProperty('--hero-rise', `${progress * 6}%`);
       hero.style.setProperty('--hero-zoom', String(1.015 + progress * .12));
       const active = progress > .018;
       if (!active) delete video.dataset.scrubbing;
-      if (!active && !requested) return;
+      if (!requested && window.scrollY < 2) return;
       if (!requested) {
         requested = true;
         video.preload = 'auto';
@@ -64,8 +63,9 @@ export default function Hero() {
       }
       if (video.readyState < HTMLMediaElement.HAVE_METADATA || !Number.isFinite(video.duration)) return;
       if (video.seeking) return;
-      target = Math.min(progress * video.duration, Math.max(0, video.duration - .05));
-      if (Math.abs(video.currentTime - target) >= .04) {
+      const target = Math.min(progress * video.duration, Math.max(0, video.duration - .001));
+      const tolerance = progress === 1 ? .0005 : .04;
+      if (Math.abs(video.currentTime - target) > tolerance) {
         try { video.currentTime = target; } catch { return; }
       } else if (active && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
         video.dataset.scrubbing = 'true';
@@ -73,22 +73,23 @@ export default function Hero() {
     };
     const queue = () => { if (!frame) frame = requestAnimationFrame(draw); };
     const measure = () => {
-      const top = header?.offsetHeight ?? 0;
-      cinema.style.setProperty('--cinema-top', `${top}px`);
-      const tallEnough = hero.offsetHeight + top <= window.innerHeight + 2;
-      if (allowsMotion && !videoError && innerWidth >= 1024 && tallEnough) cinema.dataset.pin = 'true';
-      else delete cinema.dataset.pin;
+      const height = hero.offsetHeight;
+      cinema.style.setProperty('--cinema-scene-height', `${height}px`);
+      pinTop = Number.parseFloat(getComputedStyle(hero).top) || 0;
+      distance = Math.max(1, cinema.clientHeight - height);
       queue();
     };
     if (!manual) video.pause();
     if (!enabled) {
       delete video.dataset.scrubbing;
-      hero.style.removeProperty('--hero-progress');
+      for (const property of ['--hero-progress', '--hero-rise', '--hero-zoom']) {
+        hero.style.removeProperty(property);
+      }
     }
     const visibility = () => { if (document.hidden) video.pause(); else queue(); };
     const observer = 'ResizeObserver' in window ? new ResizeObserver(measure) : undefined;
-    if (header) observer?.observe(header);
     observer?.observe(hero);
+    observer?.observe(cinema);
     measure();
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', measure, { passive: true });
@@ -122,7 +123,7 @@ export default function Hero() {
   };
 
   return (
-    <div ref={cinemaRef} className={styles.cinema}>
+    <div ref={cinemaRef} className={styles.cinema} data-pin={allowsMotion && !videoError ? 'true' : undefined}>
     <section ref={heroRef} aria-labelledby="hero-title" className={`${styles.scene} hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#061217]" />
       <div aria-hidden="true" className={styles.artwork}>

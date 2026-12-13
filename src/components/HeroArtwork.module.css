@@ -52,13 +52,28 @@
 }
 
 .cinema { position: relative; }
+.scene > :global(.site-container) {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.scene :global(.hero-content-grid) { flex: 1; }
 .progress { position: absolute; inset: auto 0 0; height: 3px; z-index: 11; pointer-events: none; }
 .progress span { display: block; height: 100%; background: #e0ba71; transform: scaleX(var(--hero-progress, 0)); transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) {
+  .cinema[data-pin=true]::after {
+    content: '';
+    display: block;
+    height: clamp(600px, 115svh, 1120px);
+  }
+  .cinema[data-pin=true] .scene {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--cinema-scene-height, 100svh)));
+  }
+}
 @media (min-width: 1024px) {
-  .cinema[data-pin=true]::after { content: ''; display: block; height: clamp(580px, 94svh, 980px); }
-  .cinema[data-pin=true] .scene { position: sticky; top: var(--cinema-top, 0px); }
   .scene :global(.hero-content-grid) {
-    min-height: max(0px, calc(100svh - var(--cinema-top, 110px) - 54px));
+    min-height: max(0px, calc(100svh - 110px - 54px));
     padding-block: clamp(18px, 3.4vh, 45px);
   }
 }
