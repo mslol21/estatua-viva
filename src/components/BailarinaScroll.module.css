@@ -1,39 +1,29 @@
 .chapter {
   margin-top: clamp(24px, 5vw, 64px);
-  border-top: 1px solid #a28a5960;
-  border-bottom: 1px solid #a28a5960;
-  background: #09191f;
-}
-
-.scene {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
   align-items: center;
   gap: clamp(22px, 6vw, 95px);
   padding: clamp(20px, 4vw, 58px);
+  border-block: 1px solid #a28a5960;
+  background: #09191f;
 }
-
 .figure {
-  width: min(100%, 340px);
+  width: min(100%, 370px);
   margin-inline: auto;
   border: 1px solid #a28a5960;
   border-radius: 10px;
   overflow: hidden;
   background: #081316;
 }
-
-.frame {
-  position: relative;
-  aspect-ratio: 9 / 16;
-}
-
-.frame video {
+.video {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
   object-fit: contain;
+  background: #081316 url('/videos/bailarina-hd/capa.webp') center / contain no-repeat;
 }
-
 .figure figcaption {
   margin: 0;
   padding: 10px 12px;
@@ -42,58 +32,21 @@
   letter-spacing: .06em;
   text-align: center;
 }
-
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 18px;
-  margin-top: 12px;
+  margin-top: 16px;
   color: #ebd5aa;
   font-size: .875rem;
   font-weight: 650;
 }
-
 .actions a,.actions button { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
 .actions a { text-decoration: underline; text-underline-offset: .24em; }
 .actions button { padding-inline: 12px; border: 1px solid #a28a59; border-radius: 6px; }
 .actions :focus-visible { outline: 2px solid #ebd5aa; outline-offset: 4px; }
-
-.track:not([data-active=true]) { visibility: hidden; }
-.track { height: 4px; background: #ffffff26; }
-.track span { display: block; height: 100%; background: #ebd5aa; transform: scaleX(var(--bailarina-progress, 0)); transform-origin: left; }
-
-.frame video[hidden] { display: none; }
-.stage { display: block; font-family: inherit; color: #f5e9d4; font-size: .8rem; min-height: 1.25rem; }
-.stage:not([data-visible=true]) { visibility: hidden; }
-.stage span + span, .chapter[data-chapter=stage] .stage span:first-child { display: none; }
-.chapter[data-chapter=stage] .stage span + span { display: inline; }
-.reel { position: absolute; inset: 0; background-size: 400% 400%; background-repeat: no-repeat; }
-.reel:not([data-visible=true]) { visibility: hidden; }
-.frame video { position: relative; }
-.poster { position: absolute; inset: 0; background: url('/videos/bailarina-hd/capa.webp') center / contain no-repeat; }
-
-.chapter[data-enhanced=true]::after {
-  content: '';
-  display: block;
-  height: clamp(580px, 94svh, 1080px);
-}
-.chapter[data-enhanced=true] .scene { position: sticky; top: var(--stage-top); }
-.chapter[data-enhanced=true] .figure { width: min(100%, 420px, var(--stage-width)); }
-
 @media (max-width: 700px) {
-  .scene {
-    --stage-stacked: 1;
-    grid-template-columns: minmax(0, 1fr);
-    padding: 12px;
-    gap: 10px;
-  }
-  .figure { width: min(100%, 44svh, 340px); }
-  .copy h3 { font-size: clamp(1.45rem, 6vw, 2.25rem); }
-  .copy .description { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .copy .hint { margin-top: 4px; }
-  .actions { gap: 5px 12px; margin-top: 4px; font-size: .8rem; }
-  .actions button { padding-inline: 8px; }
-  .figure figcaption { padding-block: 5px; }
-  .chapter[data-enhanced=true]::after { height: clamp(530px, 92svh, 820px); }
+  .chapter { grid-template-columns: minmax(0, 1fr); }
+  .figure { width: min(100%, 340px); }
 }

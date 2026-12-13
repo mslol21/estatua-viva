@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { trackLeadAndOpenWhatsApp } from '@/lib/tracking';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star, Play, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star, Play, RotateCcw } from 'lucide-react';
 import styles from './HeroArtwork.module.css';
 
 const HERO_ARTWORK = '/images/hero/estatua-viva-bronze-hero.webp';
@@ -11,65 +11,119 @@ const HERO_ARTWORK = '/images/hero/estatua-viva-bronze-hero.webp';
 const REVIEWS_URL = 'https://www.google.com/search?kgmid=/g/11yfq6b8js&hl=pt-BR&q=Est%C3%A1tua+viva';
 
 export default function Hero() {
+  const cinemaRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [manual, setManual] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const [allowsMotion, setAllowsMotion] = useState(false);
 
-  // The photograph is the first paint. Wheel or touch scroll moves only
-  // the artwork, without intercepting page navigation or shifting the text.
   useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: no-preference)');
+    const sync = () => setAllowsMotion(preference.matches);
+    sync();
+    preference.addEventListener('change', sync);
+    return () => preference.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    const cinema = cinemaRef.current;
     const hero = heroRef.current;
-    if (!hero) return;
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-    let job = 0;
+    const video = videoRef.current;
+    if (!cinema || !hero || !video) return;
+    const header = document.querySelector<HTMLElement>('header.site-header');
+    let frame = 0;
+    let target = 0;
+    let requested = video.preload !== 'none';
+    const enabled = allowsMotion && !manual && !videoError;
+
     const draw = () => {
-      job = 0;
+      frame = 0;
+      const view = window.innerHeight;
       const rect = hero.getBoundingClientRect();
-      if (rect.bottom <= 0) { videoRef.current?.pause(); return; }
-      if (motion.matches) {
-        const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height * .56)));
-        hero.style.setProperty('--hero-rise', `${progress * 9}%`);
-        hero.style.setProperty('--hero-zoom', String(1.015 + progress * .21));
+      if (rect.bottom <= 0 || rect.top >= view) {
+        if (manual) video.pause();
+        return;
+      }
+      if (!enabled) return;
+      const start = cinema.getBoundingClientRect().top + window.scrollY;
+      const pinned = cinema.dataset.pin === 'true';
+      const inset = header?.offsetHeight ?? 0;
+      const distance = pinned ? cinema.clientHeight - hero.offsetHeight : Math.min(view * .78, hero.offsetHeight * .73);
+      const progress = Math.min(1, Math.max(0, (window.scrollY - Math.max(0, start - inset) - 15) / Math.max(1, distance - 15)));
+      hero.style.setProperty('--hero-progress', String(progress));
+      hero.style.setProperty('--hero-rise', `${progress * 6}%`);
+      hero.style.setProperty('--hero-zoom', String(1.015 + progress * .12));
+      const active = progress > .018;
+      if (!active) delete video.dataset.scrubbing;
+      if (!active && !requested) return;
+      if (!requested) {
+        requested = true;
+        video.preload = 'auto';
+        video.load();
+      }
+      if (video.readyState < HTMLMediaElement.HAVE_METADATA || !Number.isFinite(video.duration)) return;
+      if (video.seeking) return;
+      target = Math.min(progress * video.duration, Math.max(0, video.duration - .05));
+      if (Math.abs(video.currentTime - target) >= .04) {
+        try { video.currentTime = target; } catch { return; }
+      } else if (active && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        video.dataset.scrubbing = 'true';
       }
     };
-    const queue = () => { if (!job) job = requestAnimationFrame(draw); };
-    const onVisibility = () => { if (document.hidden) videoRef.current?.pause(); };
-    const onMotionChange = () => {
-      if (!motion.matches) {
-        videoRef.current?.pause();
-        hero.style.removeProperty('--hero-rise');
-        hero.style.removeProperty('--hero-zoom');
-      } else queue();
+    const queue = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    const measure = () => {
+      const top = header?.offsetHeight ?? 0;
+      cinema.style.setProperty('--cinema-top', `${top}px`);
+      const tallEnough = hero.offsetHeight + top <= window.innerHeight + 2;
+      if (allowsMotion && !videoError && innerWidth >= 1024 && tallEnough) cinema.dataset.pin = 'true';
+      else delete cinema.dataset.pin;
+      queue();
     };
-    queue();
+    if (!manual) video.pause();
+    if (!enabled) {
+      delete video.dataset.scrubbing;
+      hero.style.removeProperty('--hero-progress');
+    }
+    const visibility = () => { if (document.hidden) video.pause(); else queue(); };
+    const observer = 'ResizeObserver' in window ? new ResizeObserver(measure) : undefined;
+    if (header) observer?.observe(header);
+    observer?.observe(hero);
+    measure();
     window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    window.addEventListener('pageshow', queue);
-    document.addEventListener('visibilitychange', onVisibility);
-    motion.addEventListener('change', onMotionChange);
+    window.addEventListener('resize', measure, { passive: true });
+    window.addEventListener('pageshow', measure);
+    document.addEventListener('visibilitychange', visibility);
+    for (const type of ['loadedmetadata', 'loadeddata', 'seeked']) video.addEventListener(type, queue);
     return () => {
-      cancelAnimationFrame(job);
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
       window.removeEventListener('scroll', queue);
-      window.removeEventListener('resize', queue);
-      window.removeEventListener('pageshow', queue);
-      document.removeEventListener('visibilitychange', onVisibility);
-      motion.removeEventListener('change', onMotionChange);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('pageshow', measure);
+      document.removeEventListener('visibilitychange', visibility);
+      for (const type of ['loadedmetadata', 'loadeddata', 'seeked']) video.removeEventListener(type, queue);
     };
-  }, []);
+  }, [allowsMotion, manual, videoError]);
 
   const toggleVideo = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (!video.paused) { video.pause(); return; }
+    if (manual) {
+      video.pause();
+      setManual(false);
+      return;
+    }
+    video.muted = true;
     if (video.error) video.load();
     setVideoError(false);
-    video.muted = true;
-    void video.play().catch(() => setVideoError(true));
+    setManual(true);
+    void video.play().catch(() => { setManual(false); setVideoError(true); });
   };
 
   return (
-    <section ref={heroRef} aria-labelledby="hero-title" className="hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15">
+    <div ref={cinemaRef} className={styles.cinema}>
+    <section ref={heroRef} aria-labelledby="hero-title" className={`${styles.scene} hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#061217]" />
       <div aria-hidden="true" className={styles.artwork}>
         <Image src={HERO_ARTWORK} fill sizes="(min-width: 1024px) 76vw, 100vw" alt="" priority quality={88} className={styles.image} />
@@ -78,7 +132,7 @@ export default function Hero() {
       <video
         id="hero-filme"
         ref={videoRef}
-        src="/videos/home-hero.mp4?v=20261130c"
+        src="/videos/home-hero-rolagem.mp4"
         muted
         loop
         playsInline
@@ -86,23 +140,22 @@ export default function Hero() {
         disablePictureInPicture
         aria-hidden="true"
         className={styles.video}
-        data-playing={playing ? 'true' : undefined}
-        onPlaying={() => { setPlaying(true); setVideoError(false); }}
-        onPause={() => setPlaying(false)}
-        onError={() => { setPlaying(false); setVideoError(true); }}
+        data-manual={manual ? 'true' : undefined}
+        onError={() => { setManual(false); setVideoError(true); }}
       />
       <div aria-hidden="true" className={styles.shade} />
       <button
         type="button"
         onClick={toggleVideo}
-        aria-label={playing ? 'Voltar à imagem da abertura' : videoError ? 'Tentar reproduzir filme da abertura novamente' : 'Reproduzir filme da abertura'}
+        aria-label={manual ? 'Voltar ao efeito de rolagem' : videoError ? 'Tentar reproduzir filme da abertura novamente' : 'Reproduzir filme da abertura'}
         aria-controls="hero-filme"
-        title={playing ? 'Voltar à imagem' : 'Reproduzir filme'}
+        title={manual ? 'Voltar à rolagem' : 'Reproduzir filme'}
         className="hero-video-toggle absolute bottom-4 right-4 z-20 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#dfbd7c]/50 bg-[#071318]/80 text-[#f4ddaf] backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4ddaf] md:bottom-7 md:right-7"
       >
-        {playing ? <X size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+        {manual ? <RotateCcw size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
       </button>
       {videoError && <span role="status" className="sr-only">O filme não carregou. A imagem da abertura continua disponível.</span>}
+      {allowsMotion && !manual && !videoError && <div className={styles.progress} aria-hidden="true"><span /></div>}
       <div className="site-container relative z-10">
         <div className="hero-content-grid grid min-h-[100svh] items-center gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-12 lg:py-20">
           <div className="hero-copy-entry relative z-10 w-full max-w-[680px]"><div className="hero-copy-motion">
@@ -126,8 +179,9 @@ export default function Hero() {
           </div></div>
 
         </div>
-        <div className="hero-bottom-strip flex items-center justify-between gap-4 border-t border-[#dfbd7c]/20 py-5 text-[10px] font-medium uppercase tracking-[0.15em] text-[#c5b28e]"><span className="hero-ticker"><span className="hero-ticker-track"><span>Performances vivas desde 2005 · Personagens para festas e eventos · Casamentos, feiras e eventos corporativos · Direção artística Rodolfo Valentino ·&nbsp;</span><span aria-hidden="true">Performances vivas desde 2005 · Personagens para festas e eventos · Casamentos, feiras e eventos corporativos · Direção artística Rodolfo Valentino ·&nbsp;</span></span></span><a href="#experiencias" className="inline-flex items-center gap-2 text-[#ead9b7] transition-colors hover:text-white"><span>Descubra mais</span><ArrowDown aria-hidden="true" className="h-4 w-4" /></a></div>
+        <div className="hero-bottom-strip flex items-center justify-between gap-4 border-t border-[#dfbd7c]/20 py-5 text-[10px] font-medium uppercase tracking-[0.15em] text-[#c5b28e]"><span className="hero-ticker"><span className="hero-ticker-track"><span>Performances vivas desde 2005 · Personagens para festas e eventos · Casamentos, feiras e eventos corporativos · Direção artística Rodolfo Valentino ·&nbsp;</span><span aria-hidden="true">Performances vivas desde 2005 · Personagens para festas e eventos · Casamentos, feiras e eventos corporativos · Direção artística Rodolfo Valentino ·&nbsp;</span></span></span><a href="#experiencias" className="inline-flex items-center gap-2 text-[#ead9b7] transition-colors hover:text-white"><span>{allowsMotion && !manual && !videoError ? 'Role para avançar o filme' : 'Descubra mais'}</span><ArrowDown aria-hidden="true" className="h-4 w-4" /></a></div>
       </div>
     </section>
+    </div>
   );
 }
