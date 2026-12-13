@@ -19,7 +19,8 @@ html {
 }
 
 body {
-  overflow-x: hidden;
+  /* Clip horizontal artwork without creating a scroll ancestor for the sticky hero. */
+  overflow-x: clip;
   background-color: #061317;
   background-image:
     radial-gradient(circle at 50% 0%, rgba(211, 175, 108, 0.08), transparent 45%),
