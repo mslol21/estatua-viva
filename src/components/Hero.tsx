@@ -16,11 +16,14 @@ export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [manual, setManual] = useState(false);
   const [videoError, setVideoError] = useState(false);
-  const [allowsMotion, setAllowsMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState<boolean | null>(null);
+  const [motionOverride, setMotionOverride] = useState(false);
+  const [artworkReady, setArtworkReady] = useState(false);
+  const allowsMotion = reducedMotion === false || motionOverride;
 
   useEffect(() => {
-    const preference = matchMedia('(prefers-reduced-motion: no-preference)');
-    const sync = () => setAllowsMotion(preference.matches);
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReducedMotion(preference.matches);
     sync();
     preference.addEventListener('change', sync);
     return () => preference.removeEventListener('change', sync);
@@ -34,7 +37,6 @@ export default function Hero() {
     let frame = 0;
     let pinTop = 0;
     let distance = 1;
-    let requested = video.preload !== 'none';
     const enabled = allowsMotion && !manual && !videoError;
 
     const draw = () => {
@@ -53,11 +55,12 @@ export default function Hero() {
       hero.style.setProperty('--hero-progress', String(progress));
       hero.style.setProperty('--hero-rise', `${progress * 6}%`);
       hero.style.setProperty('--hero-zoom', String(1.015 + progress * .12));
-      const active = progress > .018;
+      const active = progress > .002;
       if (!active) delete video.dataset.scrubbing;
-      if (!requested && window.scrollY < 2) return;
-      if (!requested) {
-        requested = true;
+      // Prioritize the cover, then warm up the film before the first gesture.
+      // If the visitor scrolls first, start loading without waiting for the cover.
+      if (video.preload === 'none') {
+        if (!artworkReady && window.scrollY < 2) return;
         video.preload = 'auto';
         video.load();
       }
@@ -105,7 +108,7 @@ export default function Hero() {
       document.removeEventListener('visibilitychange', visibility);
       for (const type of ['loadedmetadata', 'loadeddata', 'seeked']) video.removeEventListener(type, queue);
     };
-  }, [allowsMotion, manual, videoError]);
+  }, [allowsMotion, artworkReady, manual, videoError]);
 
   const toggleVideo = () => {
     const video = videoRef.current;
@@ -127,7 +130,7 @@ export default function Hero() {
     <section ref={heroRef} aria-labelledby="hero-title" className={`${styles.scene} hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#061217]" />
       <div aria-hidden="true" className={styles.artwork}>
-        <Image src={HERO_ARTWORK} fill sizes="(min-width: 1024px) 76vw, 100vw" alt="" priority quality={88} className={styles.image} />
+        <Image src={HERO_ARTWORK} fill sizes="(min-width: 1024px) 76vw, 100vw" alt="" priority quality={88} onLoad={() => setArtworkReady(true)} onError={() => setArtworkReady(true)} className={styles.image} />
         <span className={styles.light} />
       </div>
       <video
@@ -173,6 +176,21 @@ export default function Hero() {
               <a href="https://wa.me/5511937765250" onClick={(event) => { event.preventDefault(); trackLeadAndOpenWhatsApp({ message: "Olá! Gostaria de solicitar um orçamento para uma performance de estátua viva ou personagem. Meu evento será em [cidade], na data [data], e é do tipo [tipo de evento].", leadSource: "hero", leadLabel: "consultar_no_whatsapp" }); }} data-conversion="whatsapp_hero" className="hero-gold-button group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full bg-[#dfbd7c] px-7 py-4 text-sm font-semibold text-[#071519] shadow-[0_10px_35px_rgba(211,175,108,0.20)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f0d49a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0d49a]">Solicitar orçamento <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={1.8} /></a>
               <a href="#acervo" className="group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-full border border-[#dfbd7c]/50 bg-transparent px-7 py-4 text-sm font-medium text-[#f5eee0] transition duration-300 hover:border-[#dfbd7c] hover:bg-[#dfbd7c]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0d49a]">Conheça os personagens <ArrowDown aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1 motion-reduce:transition-none" strokeWidth={1.8} /></a>
             </div>
+            {reducedMotion && !videoError && (
+              <button
+                type="button"
+                aria-pressed={motionOverride}
+                aria-controls="hero-filme"
+                onClick={() => {
+                  videoRef.current?.pause();
+                  setManual(false);
+                  setMotionOverride(!motionOverride);
+                }}
+                className="mt-3 min-h-11 rounded-sm text-sm text-[#f4ddaf] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                {motionOverride ? 'Desativar efeito de rolagem' : 'Ativar efeito de rolagem'}
+              </button>
+            )}
             <div className="hero-trust mt-8 flex flex-col gap-4 border-t border-[#dfbd7c]/20 pt-6 text-sm text-[#d8d5cb] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
               <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-[#f1d49d]"><Star aria-hidden="true" className="h-4 w-4 shrink-0 fill-[#dfbd7c] text-[#dfbd7c]" /><span><strong className="font-semibold text-[#f4dfb7]">5,0 no Google</strong> <span className="text-[#e3c580]" aria-label="5 estrelas">★★★★★</span> <span className="text-[#c6c8be]">· veja as avaliações</span></span></a>
               <div className="inline-flex items-center gap-2"><Drama aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-[#dfbd7c]" strokeWidth={1.6} /><span>Mais de 20 anos de performances desde 2005</span></div>
