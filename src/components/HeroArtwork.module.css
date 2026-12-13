@@ -4,7 +4,7 @@
 .artwork .image {
   object-fit: cover;
   object-position: 57% 34%;
-  transform: translateY(var(--hero-rise, 0)) scale(var(--hero-zoom, 1.015));
+  transform: scale(1.015);
   transform-origin: 59% 38%;
 }
 .artwork::after {
@@ -13,8 +13,8 @@
   inset: 0;
   background: linear-gradient(90deg, #061217, #06121700 44%);
 }
-.video { width: 100%; height: 100%; z-index: 1; object-fit: cover; object-position: 55% 45%; visibility: hidden; opacity: 0; transition: opacity .2s ease; }
-.video[data-manual=true], .video[data-scrubbing=true] { visibility: visible; opacity: 1; }
+.video { width: 100%; height: 100%; z-index: 1; object-fit: cover; object-position: 55% 45%; opacity: 0; transition: opacity .2s ease; }
+.video[data-visible=true] { opacity: 1; }
 .shade {
   z-index: 2;
   background: linear-gradient(90deg, #061217 8%, #061217df 30%, #06121722 68%, #06121707),
@@ -51,25 +51,12 @@
   100% { opacity: 0; transform: translateX(14%); }
 }
 
-.cinema { position: relative; }
 .scene > :global(.site-container) {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
 .scene :global(.hero-content-grid) { flex: 1; }
-.progress { position: absolute; inset: auto 0 0; height: 3px; z-index: 11; pointer-events: none; }
-.progress span { display: block; height: 100%; background: #e0ba71; transform: scaleX(var(--hero-progress, 0)); transform-origin: left; }
-/* React opts in automatically unless the visitor requests reduced motion. */
-.cinema[data-pin=true]::after {
-  content: '';
-  display: block;
-  height: clamp(600px, 115svh, 1120px);
-}
-.cinema[data-pin=true] .scene {
-  position: sticky;
-  top: min(0px, calc(100svh - var(--cinema-scene-height, 100svh)));
-}
 @media (min-width: 1024px) {
   .scene :global(.hero-content-grid) {
     min-height: max(0px, calc(100svh - 110px - 54px));
@@ -78,8 +65,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .video { transition: none; } }
 @media (min-width: 1024px) and (max-height: 980px) {
-  .cinema .scene :global(.hero-content-grid) { padding-block: 19px; }
-  .cinema .scene :global(#hero-title) { font-size: clamp(3.35rem, 4.8vw, 4.8rem); }
-  .cinema .scene :global(.hero-copy-motion > [data-hero-reveal]:first-child) { margin-bottom: 18px; }
-  .cinema .scene :global(.hero-trust) { margin-top: 18px; padding-top: 15px; }
+  .scene:global(.hero-split) :global(.hero-content-grid) { padding-block: 19px; }
+  .scene:global(.hero-split) :global(#hero-title) { font-size: clamp(3.35rem, 4.8vw, 4.8rem); }
+  .scene:global(.hero-split) :global(.hero-copy-motion > [data-hero-reveal]:first-child) { margin-bottom: 18px; }
+  .scene:global(.hero-split) :global(.hero-trust) { margin-top: 18px; padding-top: 15px; }
 }
