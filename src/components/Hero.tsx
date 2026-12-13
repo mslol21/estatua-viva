@@ -28,9 +28,9 @@ export default function Hero() {
       const rect = hero.getBoundingClientRect();
       if (rect.bottom <= 0) { videoRef.current?.pause(); return; }
       if (motion.matches) {
-        const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height * .65)));
-        hero.style.setProperty('--hero-rise', `${progress * 5}%`);
-        hero.style.setProperty('--hero-zoom', String(1.03 + progress * .11));
+        const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height * .56)));
+        hero.style.setProperty('--hero-rise', `${progress * 9}%`);
+        hero.style.setProperty('--hero-zoom', String(1.015 + progress * .21));
       }
     };
     const queue = () => { if (!job) job = requestAnimationFrame(draw); };
@@ -72,7 +72,8 @@ export default function Hero() {
     <section ref={heroRef} aria-labelledby="hero-title" className="hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#061217]" />
       <div aria-hidden="true" className={styles.artwork}>
-        <Image src={HERO_ARTWORK} fill sizes="(min-width: 1024px) 76vw, 100vw" alt="" priority className={styles.image} />
+        <Image src={HERO_ARTWORK} fill sizes="(min-width: 1024px) 76vw, 100vw" alt="" priority quality={88} className={styles.image} />
+        <span className={styles.light} />
       </div>
       <video
         id="hero-filme"

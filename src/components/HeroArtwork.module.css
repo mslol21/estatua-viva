@@ -4,7 +4,7 @@
 .artwork .image {
   object-fit: cover;
   object-position: 57% 34%;
-  transform: translateY(var(--hero-rise, 0)) scale(var(--hero-zoom, 1.03));
+  transform: translateY(var(--hero-rise, 0)) scale(var(--hero-zoom, 1.015));
   transform-origin: 59% 38%;
 }
 .artwork::after {
@@ -28,4 +28,25 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .artwork .image { transform: none; }
+}
+
+.light {
+  position: absolute;
+  inset: -12% -14%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 58% 40%, #ffd99266 0%, #ffe2ae22 28%, transparent 57%);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .artwork .image { animation: curtain-camera 1.7s cubic-bezier(.2,.75,.2,1) both; }
+  .artwork .light { animation: curtain-light 1.85s ease-out both; }
+}
+@keyframes curtain-camera {
+  from { scale: 1.19; filter: brightness(.59) saturate(.78); }
+  to { scale: 1; filter: none; }
+}
+@keyframes curtain-light {
+  0% { opacity: 0; transform: translateX(-17%); }
+  38% { opacity: .78; }
+  100% { opacity: 0; transform: translateX(14%); }
 }
