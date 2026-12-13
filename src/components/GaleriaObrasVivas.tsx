@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import ArtworkFrame from '@/components/ArtworkFrame';
-import BailarinaScroll from '@/components/BailarinaScroll';
+import BailarinaVideo from '@/components/BailarinaScroll';
 import { ArrowUpRight } from 'lucide-react';
 import { getAvailableArchivePhotos } from '@/data/acervoArtistico';
 
@@ -30,7 +30,7 @@ export default function GaleriaObrasVivas() {
             Conheça as atrações <ArrowUpRight size={16}/>
           </Link>
         </div>
-        <BailarinaScroll />
+        <BailarinaVideo />
         <div id="bailarina-fotos" className="mt-10 scroll-mt-24 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {obras.map((obra) => (
             <article key={obra.src} className="flex min-w-0 flex-col rounded-xl bg-[#0b1b20] p-3 sm:p-4">
