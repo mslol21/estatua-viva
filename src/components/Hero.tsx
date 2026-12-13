@@ -1,146 +1,107 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { trackLeadAndOpenWhatsApp } from '@/lib/tracking';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Drama, Sparkles, Star, Play, X } from 'lucide-react';
+import styles from './HeroArtwork.module.css';
 
-// Load the desktop-only canvas outside the mobile critical JavaScript path.
-const HeroAtmosphereCanvas = dynamic(() => import('./motion/HeroAtmosphereCanvas'), { ssr: false });
+const HERO_ARTWORK = '/images/hero/estatua-viva-bronze-hero.webp';
 
 const REVIEWS_URL = 'https://www.google.com/search?kgmid=/g/11yfq6b8js&hl=pt-BR&q=Est%C3%A1tua+viva';
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [pausedByUser, setPausedByUser] = useState(false);
-  const [showDesktopAtmosphere, setShowDesktopAtmosphere] = useState(false);
-
-
+  const [playing, setPlaying] = useState(false);
   const [videoError, setVideoError] = useState(false);
-  const userPausedRef = useRef(false);
 
+  // The photograph is the first paint. Wheel or touch scroll moves only
+  // the artwork, without intercepting page navigation or shifting the text.
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    video.muted = true;
-    video.defaultMuted = true;
-
-    const start = () => {
-      if (document.hidden || motion.matches || userPausedRef.current || videoError) return;
-      if (video.preload === 'none') {
-        video.preload = 'metadata';
-        video.load();
+    const hero = heroRef.current;
+    if (!hero) return;
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    let job = 0;
+    const draw = () => {
+      job = 0;
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom <= 0) { videoRef.current?.pause(); return; }
+      if (motion.matches) {
+        const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height * .65)));
+        hero.style.setProperty('--hero-rise', `${progress * 5}%`);
+        hero.style.setProperty('--hero-zoom', String(1.03 + progress * .11));
       }
-      if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
-      video.play().catch(() => setPausedByUser(true));
     };
-    const visibility = () => {
-      if (document.hidden) video.pause();
-      else start();
+    const queue = () => { if (!job) job = requestAnimationFrame(draw); };
+    const onVisibility = () => { if (document.hidden) videoRef.current?.pause(); };
+    const onMotionChange = () => {
+      if (!motion.matches) {
+        videoRef.current?.pause();
+        hero.style.removeProperty('--hero-rise');
+        hero.style.removeProperty('--hero-zoom');
+      } else queue();
     };
-    const motionChange = () => {
-      if (motion.matches) { video.pause(); setPausedByUser(true); }
-      else start();
-    };
-    const playing = () => setPausedByUser(false);
-    const failed = () => { setVideoError(true); setPausedByUser(true); };
-    video.addEventListener('canplay', start);
-    video.addEventListener('playing', playing);
-    video.addEventListener('error', failed);
-    document.addEventListener('visibilitychange', visibility);
-    window.addEventListener('pageshow', start);
-    window.addEventListener('focus', start);
-    motion.addEventListener('change', motionChange);
-    const startTimer = window.setTimeout(start, 180);
-
+    queue();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('pageshow', queue);
+    document.addEventListener('visibilitychange', onVisibility);
+    motion.addEventListener('change', onMotionChange);
     return () => {
-      window.clearTimeout(startTimer);
-      video.removeEventListener('canplay', start);
-      video.removeEventListener('playing', playing);
-      video.removeEventListener('error', failed);
-      document.removeEventListener('visibilitychange', visibility);
-      window.removeEventListener('pageshow', start);
-      window.removeEventListener('focus', start);
-      motion.removeEventListener('change', motionChange);
-    };
-  }, [videoError]);
-
-  // The background video stays independent; expensive canvas effects only mount
-  // on desktop and after initial paint, preserving reduced-motion preferences.
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    const sync = () => {
-      if (timeout) clearTimeout(timeout);
-      if (!media.matches) {
-        setShowDesktopAtmosphere(false);
-        return;
-      }
-      timeout = setTimeout(() => setShowDesktopAtmosphere(true), 1500);
-    };
-    sync();
-    media.addEventListener('change', sync);
-    return () => {
-      if (timeout) clearTimeout(timeout);
-      media.removeEventListener('change', sync);
+      cancelAnimationFrame(job);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      window.removeEventListener('pageshow', queue);
+      document.removeEventListener('visibilitychange', onVisibility);
+      motion.removeEventListener('change', onMotionChange);
     };
   }, []);
 
   const toggleVideo = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (!video.paused) {
-      userPausedRef.current = true;
-      video.pause();
-      setPausedByUser(true);
-      return;
-    }
-    userPausedRef.current = false;
+    if (!video.paused) { video.pause(); return; }
+    if (video.error) video.load();
     setVideoError(false);
     video.muted = true;
-    if (video.error) video.load();
-    video.play().then(() => setPausedByUser(false)).catch(() => setPausedByUser(true));
+    void video.play().catch(() => setVideoError(true));
   };
 
   return (
     <section ref={heroRef} aria-labelledby="hero-title" className="hero-split relative isolate overflow-hidden border-b border-[#dfbd7c]/15">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[#061217]" />
-      <div
-        aria-hidden="true"
-        className="hero-immersive-background pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        style={{ left: 0, maskImage: 'none', WebkitMaskImage: 'none' }}
-      >
-        <video
-          ref={videoRef}
-          muted
-          loop
-          playsInline
-          preload="none"
-          disablePictureInPicture
-          aria-hidden="true"
-          className="hero-background-video absolute inset-0 h-full w-full object-cover object-center"
-        >
-          <source src="/videos/home-hero.mp4?v=20261130c" type="video/mp4" />
-        </video>
+      <div aria-hidden="true" className={styles.artwork}>
+        <Image src={HERO_ARTWORK} fill sizes="(min-width: 1024px) 76vw, 100vw" alt="" priority className={styles.image} />
       </div>
-      <div
+      <video
+        id="hero-filme"
+        ref={videoRef}
+        src="/videos/home-hero.mp4?v=20261130c"
+        muted
+        loop
+        playsInline
+        preload="none"
+        disablePictureInPicture
         aria-hidden="true"
-        className="hero-video-shade pointer-events-none absolute inset-0 z-[2]"
+        className={styles.video}
+        data-playing={playing ? 'true' : undefined}
+        onPlaying={() => { setPlaying(true); setVideoError(false); }}
+        onPause={() => setPlaying(false)}
+        onError={() => { setPlaying(false); setVideoError(true); }}
       />
-      <div aria-hidden="true" className="hero-immersive-light pointer-events-none absolute inset-0 z-[2] opacity-30" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 -z-10 h-[32rem] w-[32rem] rounded-full bg-[#d3af6c]/10 blur-[110px]" />
-      {showDesktopAtmosphere && <div className="hidden md:block"><HeroAtmosphereCanvas hero={heroRef} /></div>}
+      <div aria-hidden="true" className={styles.shade} />
       <button
         type="button"
         onClick={toggleVideo}
-        aria-label={videoError ? 'Tentar carregar vídeo novamente' : pausedByUser ? 'Reproduzir vídeo de fundo' : 'Pausar vídeo de fundo'}
-        aria-pressed={pausedByUser}
+        aria-label={playing ? 'Voltar à imagem da abertura' : videoError ? 'Tentar reproduzir filme da abertura novamente' : 'Reproduzir filme da abertura'}
+        aria-controls="hero-filme"
+        title={playing ? 'Voltar à imagem' : 'Reproduzir filme'}
         className="hero-video-toggle absolute bottom-4 right-4 z-20 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[#dfbd7c]/50 bg-[#071318]/80 text-[#f4ddaf] backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f4ddaf] md:bottom-7 md:right-7"
       >
-        {pausedByUser ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+        {playing ? <X size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
       </button>
+      {videoError && <span role="status" className="sr-only">O filme não carregou. A imagem da abertura continua disponível.</span>}
       <div className="site-container relative z-10">
         <div className="hero-content-grid grid min-h-[100svh] items-center gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-12 lg:py-20">
           <div className="hero-copy-entry relative z-10 w-full max-w-[680px]"><div className="hero-copy-motion">
